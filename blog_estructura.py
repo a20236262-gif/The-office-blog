@@ -14,8 +14,8 @@ st.set_page_config(
     page_title="Fandom The Office", page_icon="📄", layout="wide"
 )
 
-    st.title("Blog hecho por fans de The Office")
-    st.markdown("---")
+st.title("Blog hecho por fans de The Office")
+st.markdown("---")
 
 ### Opción 1: Menú vertical
 # with st.sidebar:
