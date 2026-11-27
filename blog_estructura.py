@@ -14,10 +14,10 @@ import streamlit.components.v1 as components
    # opciones = option_menu("Selecciona una sección: ",['Presentación', 'Experiencia', 'Gráficos'] , 
        # icons=['0-circle','1-circle', '2-circle'], menu_icon="filetype-py", default_index=0)
 
-### Opción 2: Menú horizontal
-# Elegimos el menú horizontal para hacerlo más parecido al softward de una computadroa clásica, propia de la estética de la serie
-opciones_2 = option_menu(
-    menu_title="Selecciona una sección: ", 
+### Opción 2: MENU HORIZONTAL
+# Elegimos el menú horizontal para hacerlo más parecido al softward de una computadroa clásica, propia de la estética de la serie.
+opciones = option_menu(
+    menu_title="Bienvenido al Blog de The Office. Selecciona una sección: ", 
     options=['Presentación', 'Experiencia', 'Gráficos'], 
     icons=['0-circle','1-circle', '2-circle'], 
     menu_icon="cast", default_index=0, orientation="horizontal")
