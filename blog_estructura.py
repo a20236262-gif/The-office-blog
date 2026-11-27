@@ -8,6 +8,11 @@
 import streamlit as st
 from streamlit_option_menu import option_menu
 import streamlit.components.v1 as components
+import pandas as pd
+
+st.set_page_config(
+    page_title="Fandom The Office", page_icon="📄", layout="wide"
+)
 
 ### Opción 1: Menú vertical
 # with st.sidebar:
