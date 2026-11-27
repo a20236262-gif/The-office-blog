@@ -14,6 +14,9 @@ st.set_page_config(
     page_title="Fandom The Office", page_icon="📄", layout="wide"
 )
 
+st.title("Blog hecho por fans de The Office")
+st.markdown("---")
+
 ### Opción 1: Menú vertical
 # with st.sidebar:
    # opciones = option_menu("Selecciona una sección: ",['Presentación', 'Experiencia', 'Gráficos'] , 
@@ -29,8 +32,6 @@ opciones = option_menu(
     icons=['star-fill','star-fill', 'star-fill', 'star-fill'], 
     menu_icon="cast", default_index=0, orientation="horizontal")
 
-st.title("Blog hecho por fans de The Office")
-st.markdown("---")
 
 if opciones == 'Buscador de capítulos':
     st.markdown("<h1 style='text-align: center; font-size: 50 px; color: black'>Nombre del blog</h1>", unsafe_allow_html=True)
