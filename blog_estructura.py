@@ -39,7 +39,7 @@ if opciones == 'Buscador de capítulos':
     # Alumno a
     col1, col2 = st.columns(2)
     
-    col1.image("ellie.png", caption='Ellie', width=300)
+    col1.image(" ", caption='Ellie', width=300)
 
     texto = """
     Aquí escribe una presentación creativa sobre ti.
@@ -66,7 +66,7 @@ if opciones == 'Buscador de capítulos':
     """
     col1.markdown(f"<div style='text-align: justify; font-size: 15px;'>{texto_2}</div>", unsafe_allow_html=True)
     
-    col2.image("ellie.png", caption='Ellie', width=300)
+    col2.image(" ", caption='Ellie', width=300)
     
 elif  opciones == 'Experiencia':
 
