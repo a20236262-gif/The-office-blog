@@ -1,2 +1,3 @@
 # The-office-blog
-Adriana y Ariana
+Integrantes: Adriana Orellana y Ariana Jáuregui
+Curso Pensamiento computacional para las comunicaciones
