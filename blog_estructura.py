@@ -17,9 +17,11 @@ import streamlit.components.v1 as components
 ### Opción 2: MENU HORIZONTAL
 # Elegimos el menú horizontal para hacerlo más parecido al softward de una computadroa clásica, propia de la estética de la serie.
 opciones = option_menu(
-    menu_title="Bienvenido al Blog de The Office. Selecciona una sección: ", 
-    options=['Presentación', 'Experiencia', 'Gráficos'], 
-    icons=['0-circle','1-circle', '2-circle'], 
+    menu_title="Bienvenido! Selecciona una sección: ", 
+    options=['Buscador de capítulos', 'Temporadas', 'Ratings', '¿Qué personaje de The Office soy?'], 
+      # link de repositorio de iconos: https://icons.getbootstrap.com 
+      # Default index = primera sección en mostar   
+    icons=['star-fill','star-fill', 'star-fill', 'star-fill'], 
     menu_icon="cast", default_index=0, orientation="horizontal")
 
 if opciones == 'Presentación':
