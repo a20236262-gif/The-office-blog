@@ -29,8 +29,8 @@ opciones = option_menu(
     icons=['star-fill','star-fill', 'star-fill', 'star-fill'], 
     menu_icon="cast", default_index=0, orientation="horizontal")
 
-    st.title("Blog hecho por fans de The Office")
-    st.markdown("---")
+st.title("Blog hecho por fans de The Office")
+st.markdown("---")
 
 if opciones == 'Buscador de capítulos':
     st.markdown("<h1 style='text-align: center; font-size: 50 px; color: black'>Nombre del blog</h1>", unsafe_allow_html=True)
