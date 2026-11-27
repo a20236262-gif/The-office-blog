@@ -22,14 +22,17 @@ st.set_page_config(
 ### Opción 2: MENU HORIZONTAL
 # Elegimos el menú horizontal para hacerlo más parecido al softward de una computadroa clásica, propia de la estética de la serie.
 opciones = option_menu(
-    menu_title="Bienvenido! Selecciona una sección: ", 
+    menu_title="Bienvenido oficinista! Selecciona una sección: ", 
     options=['Buscador de capítulos', 'Temporadas', 'Ratings', '¿Qué personaje de The Office soy?'], 
       # link de repositorio de iconos: https://icons.getbootstrap.com 
       # Default index = primera sección en mostar   
     icons=['star-fill','star-fill', 'star-fill', 'star-fill'], 
     menu_icon="cast", default_index=0, orientation="horizontal")
 
-if opciones == 'Presentación':
+    st.title("Blog hecho por fans de The Office")
+    st.markdown("---")
+
+if opciones == 'Buscador de capítulos':
     st.markdown("<h1 style='text-align: center; font-size: 50 px; color: black'>Nombre del blog</h1>", unsafe_allow_html=True)
 
     # Alumno a
