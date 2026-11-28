@@ -14,15 +14,12 @@ st.set_page_config(
     page_title="Fandom The Office", page_icon="📄", layout="wide"
 )
 
+### TÍTULO DEL BLOG
 st.title("Blog hecho por fans de The Office")
 st.markdown("---")
 
-### Opción 1: Menú vertical
-# with st.sidebar:
-   # opciones = option_menu("Selecciona una sección: ",['Presentación', 'Experiencia', 'Gráficos'] , 
-       # icons=['0-circle','1-circle', '2-circle'], menu_icon="filetype-py", default_index=0)
 
-### Opción 2: MENU HORIZONTAL
+### MENU HORIZONTAL
 # Elegimos el menú horizontal para hacerlo más parecido al softward de una computadroa clásica, propia de la estética de la serie.
 opciones = option_menu(
     menu_title="Bienvenido oficinista! Selecciona una sección: ", 
@@ -32,6 +29,7 @@ opciones = option_menu(
     icons=['star-fill','star-fill', 'star-fill', 'star-fill'], 
     menu_icon="cast", default_index=0, orientation="horizontal")
 
+### SECCIÓN 1: Buscador de capitulos
 
 if opciones == 'Buscador de capítulos':
     st.markdown("<h1 style='text-align: center; font-size: 50 px; color: black'>Nombre del blog</h1>", unsafe_allow_html=True)
