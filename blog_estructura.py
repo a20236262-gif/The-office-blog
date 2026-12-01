@@ -49,28 +49,27 @@ st.set_page_config(
 
 @st.cache_data
 def cargar_capitulos():
-    # Cambia 'datos_the_office.xlsx' por el nombre exacto de tu archivo (o usa pd.read_csv si es .csv)
-    df = pd.read_excel("datos_the_office.xlsx")
+    df_episodios = pd.read_excel("Data_episodios.xlsx")
     # Limpiamos espacios accidentales en los nombres de las columnas
     df.columns = df.columns.str.strip()
     return df
 
 
 @st.cache_data
-def cargar_personajes():
-    # Asegúrate de que este Excel tenga al menos las columnas: 'Personaje', 'Codigo', 'Descripcion' (opcional) e 'Imagen' (opcional)
-    df_pers = pd.read_excel("personajes.xlsx")
-    df_pers.columns = df_pers.columns.str.strip()
-    return df_pers
+def cargar_capitulos():
+    df_personajes = pd.read_excel("Data_personajes.xlsx")
+    # Limpiamos espacios accidentales en los nombres de las columnas
+    df.columns = df.columns.str.strip()
+    return df
 
 
-try:
-    df_capitulos = cargar_capitulos()
-except Exception as e:
-    st.error(
-        f"No se pudo cargar la base de datos de capítulos. Revisa el nombre del archivo. Error: {e}"
-    )
-    st.stop()
+#try:
+    #df_capitulos = cargar_capitulos()
+#except Exception as e:
+    #st.error(
+        #f"No se pudo cargar la base de datos de capítulos. Revisa el nombre del archivo. Error: {e}"
+    #)
+    #st.stop()
 
 # --- MENÚ LATERAL (NAVEGACIÓN) ---
 st.sidebar.title("📂 Menú de Navegación")
