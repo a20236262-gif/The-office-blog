@@ -38,43 +38,42 @@
 import pandas as pd
 import streamlit as st
 
-# Configuración básica de la página
+# Configuración de la página
 st.set_page_config(
-    page_title="The Office - Blog & Enciclopedia", page_icon="🏢", layout="wide"
+    page_title="The Office - Blog Oficial", page_icon="🏢", layout="wide"
 )
 
-# --- CARGA DE BASES DE DATOS ---
-# Usamos @st.cache_data para que la página cargue rápido y no lea el Excel en cada clic
+# --- FUNCIONES DE CARGA DE DATOS ---
 
 
 @st.cache_data
-def cargar_capitulos():
-    df_episodios = pd.read_excel("Data_episodios.xlsx")
-    # Limpiamos espacios accidentales en los nombres de las columnas
+def cargar_episodios():
+    df = pd.read_excel("Data_episodios.xlsx")
+    # Limpiamos espacios ocultos al inicio o final de los encabezados
     df.columns = df.columns.str.strip()
     return df
 
 
 @st.cache_data
-def cargar_capitulos():
-    df_personajes = pd.read_excel("Data_personajes.xlsx")
-    # Limpiamos espacios accidentales en los nombres de las columnas
+def cargar_personajes():
+    df = pd.read_excel("Data_personajes.xlsx")
     df.columns = df.columns.str.strip()
     return df
 
 
-#try:
-    #df_capitulos = cargar_capitulos()
-#except Exception as e:
-    #st.error(
-        #f"No se pudo cargar la base de datos de capítulos. Revisa el nombre del archivo. Error: {e}"
-    #)
-    #st.stop()
+# Carga inicial verificando que los archivos existan
+try:
+    df_episodios = cargar_episodios()
+except Exception as e:
+    st.error(
+        f"Error al cargar 'Data_episodios.xlsx'. Verifica que esté subido en GitHub con ese nombre exacto. Detalle: {e}"
+    )
+    st.stop()
 
-# --- MENÚ LATERAL (NAVEGACIÓN) ---
-st.sidebar.title("📂 Menú de Navegación")
+# --- BARRA LATERAL (SIDEBAR) ---
+st.sidebar.title("📂 Menú del Blog")
 seccion = st.sidebar.radio(
-    "Ir a la sección:",
+    "Selecciona una sección:",
     [
         "Buscador de capítulos",
         "Temporadas",
@@ -83,98 +82,83 @@ seccion = st.sidebar.radio(
     ],
 )
 
-st.title("🏢 Dunder Mifflin: Blog Oficial de The Office")
+st.title("🏢 Dunder Mifflin: Blog & Enciclopedia de The Office")
 st.markdown("---")
 
 # ==============================================================================
-# SECCIÓN 1: BUSCADOR DE CAPÍTULOS
+# 1. BUSCADOR DE CAPÍTULOS
 # ==============================================================================
 if seccion == "Buscador de capítulos":
     st.header("🔍 Buscador de Capítulos")
 
-    # Filtro por texto o selector desplegable
     lista_titulos = df_episodios["Título"].dropna().unique().tolist()
-    capitulo_seleccionado = st.selectbox(
-        "Selecciona o escribe el nombre de un capítulo:", lista_titulos
+    capitulo_elegido = st.selectbox(
+        "Busca o selecciona un capítulo:", lista_titulos
     )
 
-    if capitulo_seleccionado:
-        # Filtrar la fila del capítulo elegido
-        info = df_episodios[
-            df_episodios["Título"] == capitulo_seleccionado
-        ].iloc[0]
+    if capitulo_elegido:
+        info = df_episodios[df_episodios["Título"] == capitulo_elegido].iloc[0]
 
         col1, col2 = st.columns([1, 2])
 
         with col1:
-            # Mostrar imagen de portada
-            url_foto = str(info["Fotos de portada"])
-            if url_foto.startswith("http"):
-                st.image(url_foto, use_container_width=True)
+            # Imagen de portada
+            url_imagen = str(info["Fotos de portada"]).strip()
+            if url_imagen.startswith("http"):
+                st.image(url_imagen, use_container_width=True)
             else:
                 st.info("Imagen de portada no disponible.")
 
         with col2:
-            st.subheader(f"{info['Título']}")
-            st.write(f"**Temporada:** {info['Temporada']}")
-            st.write(f"**Duración:** {info['Duración_min']} minutos")
+            st.subheader(f"T{info['Temporada']} E{info['Capítulo']} - {info['Título']}")
+            st.write(f"**Temporada:** {info['Temporada']} | **Capítulo:** {info['Capítulo']}")
             st.write(f"**Fecha de emisión:** {info['Emision']}")
-            st.write(f"**Rating IMDb:** ⭐ {info['Ratings']} ({info['Votos']} votos)")
+            st.write(f"**Duración:** {info['Duración_min']} minutos")
 
             st.markdown("**Sinopsis:**")
             st.write(info["Sinopsis"])
 
-            # Invitados (si existen)
-            if pd.notna(info["Invitados"]) and str(info["Invitados"]).strip() != "":
-                st.write(f"**Invitados especiales:** {info['Invitados']}")
-
-            # Escenas destacadas
+            # Escenas destacadas (si es un link muestra botón, si es texto lo muestra directo)
             if (
-                pd.notna(info["Escenas destacadas"])
+                "Escenas destacadas" in info
+                and pd.notna(info["Escenas destacadas"])
                 and str(info["Escenas destacadas"]).strip() != ""
             ):
-                st.write(f"**Escenas destacadas:** {info['Escenas destacadas']}")
-
-            # Link de Bloopers
-            #link_blooper = str(info["Bloopers"])
-            #if link_blooper.startswith("http"):
-                #st.link_button("🎬 Ver Bloopers en YouTube", link_blooper)
-            #else:
-                #st.caption("No hay enlace de bloopers disponible para este capítulo.")
-
+                escena = str(info["Escenas destacadas"]).strip()
+                if escena.startswith("http"):
+                    st.link_button("🎬 Ver Escenas Destacadas", escena)
+                else:
+                    st.write(f"**Escenas destacadas:** {escena}")
 
 # ==============================================================================
-# SECCIÓN 2: TEMPORADAS
+# 2. TEMPORADAS
 # ==============================================================================
 elif seccion == "Temporadas":
     st.header("📺 Guía por Temporadas")
 
-    temporadas_disponibles = sorted(
-        df_capitulos["Temporada"].dropna().unique().tolist()
-    )
-    temp_elegida = st.selectbox(
-        "Elige una temporada:", temporadas_disponibles
-    )
+    temporadas = sorted(df_episodios["Temporada"].dropna().unique().tolist())
+    temp_seleccionada = st.selectbox("Elige una temporada:", temporadas)
 
-    # Filtrar capítulos de esa temporada
-    df_temp = df_capitulos[df_capitulos["Temporada"] == temp_elegida]
+    # Filtramos y ordenamos por número de capítulo
+    df_temp = df_episodios[
+        df_episodios["Temporada"] == temp_seleccionada
+    ].sort_values(by="Capítulo")
 
-    # Calcular duración total
-    duracion_total_min = df_temp["Duración_min"].sum()
-    horas = int(duracion_total_min // 60)
-    minutos_restantes = int(duracion_total_min % 60)
+    # Cálculo de duración total de la temporada
+    duracion_total = df_temp["Duración_min"].sum()
+    horas = int(duracion_total // 60)
+    minutos = int(duracion_total % 60)
 
-    # Mostrar métricas resumidas
     col_m1, col_m2 = st.columns(2)
-    col_m1.metric("Total de capítulos", len(df_temp))
+    col_m1.metric("Cantidad de capítulos", len(df_temp))
     col_m2.metric(
         "Duración total de la temporada",
-        f"{int(duracion_total_min)} min ({horas}h {minutos_restantes}m)",
+        f"{int(duracion_total)} min ({horas}h {minutos}m)",
     )
 
-    st.subheader(f"Listado de capítulos - Temporada {temp_elegida}")
-    # Mostramos una tabla limpia con las columnas principales de la temporada
-    columnas_mostrar = [
+    st.subheader(f"Listado de capítulos - Temporada {temp_seleccionada}")
+    columnas_tabla = [
+        "Capítulo",
         "Título",
         "Duración_min",
         "Emision",
@@ -182,30 +166,29 @@ elif seccion == "Temporadas":
         "Sinopsis",
     ]
     st.dataframe(
-        df_temp[columnas_mostrar].reset_index(drop=True),
+        df_temp[columnas_tabla].reset_index(drop=True),
         use_container_width=True,
     )
 
-
 # ==============================================================================
-# SECCIÓN 3: RATINGS
+# 3. RATINGS
 # ==============================================================================
 elif seccion == "Ratings":
-    st.header("⭐ Top 10 Capítulos con Mejor Rating")
+    st.header("⭐ Top 10 Capítulos con Mayor Rating")
 
-    # Ordenar de mayor a menor según la columna 'Ratings' y tomar los 10 primeros
+    # Ordenamos descendentemente por Ratings y extraemos los 10 mejores
     top_10 = (
-        df_capitulos.sort_values(by="Ratings", ascending=False)
+        df_episodios.sort_values(by="Ratings", ascending=False)
         .head(10)
         .reset_index(drop=True)
     )
-    # Ajustar el índice para que empiece en 1 en lugar de 0
-    top_10.index = top_10.index + 1
+    top_10.index = top_10.index + 1  # Numeración del 1 al 10
 
-    st.subheader("Cuadro de los 10 mejores episodios")
+    st.subheader("Cuadro de los 10 mejores capítulos")
     columnas_top = [
-        "Título",
         "Temporada",
+        "Capítulo",
+        "Título",
         "Ratings",
         "Votos",
         "Viewership",
@@ -217,101 +200,127 @@ elif seccion == "Ratings":
     try:
         st.image(
             "grafico_ratings.jpg",
-            caption="Top capítulos con mayor rating",
+            caption="Gráfico de los capítulos con más rating",
             use_container_width=True,
         )
     except FileNotFoundError:
         st.warning(
-            "No se encontró el archivo 'grafico_ratings.jpg'. Asegúrate de subirlo a GitHub en la misma carpeta que app.py."
+            "No se encontró 'grafico_ratings.jpg'. Súbelo a tu repositorio de GitHub junto a este código."
         )
 
-
 # ==============================================================================
-# SECCIÓN 4: QUÉ PERSONAJE DE THE OFFICE SOY
+# 4. QUÉ PERSONAJE DE THE OFFICE SOY
 # ==============================================================================
 elif seccion == "Qué personaje de The Office soy":
-    st.header("🧠 Test: ¿Qué personaje de The Office eres?")
+    st.header("🧠 ¿Qué personaje de The Office eres?")
     st.write(
-        "Responde estas 4 preguntas para descubrir qué empleado de Dunder Mifflin coincide contigo."
+        "Responde estas 4 preguntas para descubrir qué personaje coincide con tus respuestas."
     )
 
-    with st.form("cuestionario_personaje"):
-        # Pregunta 1
+    with st.form("form_personaje"):
         p1 = st.radio(
-            "1. En una reunión de trabajo interminable, tú prefieres:",
+            "1. En una reunión larga de oficina, tú prefieres:",
             [
-                "A: Hacer bromas o distraer a tus compañeros",
-                "B: Tomar notas rigurosas y seguir las reglas al pie de la letra",
+                "A: Hacer bromas o distraer al resto",
+                "B: Seguir las reglas y tomar notas seriamente",
             ],
         )
 
-        # Pregunta 2
         p2 = st.radio(
-            "2. Si surge un problema urgente en la oficina, ¿cómo reaccionas?",
+            "2. Ante una crisis inesperada en el trabajo:",
             [
-                "A: Entras en pánico o haces un drama gigante",
-                "B: Mantienes la calma y buscas la salida más lógica",
+                "A: Entras en pánico o haces un drama",
+                "B: Mantienes la calma y buscas una solución práctica",
             ],
         )
 
-        # Pregunta 3
         p3 = st.radio(
-            "3. ¿Cómo describirías tu ambición profesional?",
+            "3. Respecto a tu ambición laboral:",
             [
-                "A: Quiero ser el jefe y tener el control absoluto",
-                "B: Solo quiero cumplir mi horario, cobrar e irme a casa",
+                "A: Quieres ser el jefe y tener el control",
+                "B: Solo quieres cumplir tu horario e irte a casa",
             ],
         )
 
-        # Pregunta 4
         p4 = st.radio(
-            "4. En tu tiempo libre dentro de la oficina:",
+            "4. En los descansos dentro de la oficina:",
             [
-                "A: Socializas con todo el mundo en la cocina",
-                "B: Prefieres estar en tu escritorio sin que nadie te moleste",
+                "A: Te gusta socializar y chismear en la cocina",
+                "B: Prefieres quedarte tranquilo en tu escritorio",
             ],
         )
 
-        boton_enviar = st.form_submit_button("Descubrir mi personaje")
+        enviar = st.form_submit_button("Ver mi resultado")
 
-    if boton_enviar:
-        # Extraer la primera letra ('A' o 'B') de cada respuesta y unirlas en una variable
-        letra_1 = p1[0]
-        letra_2 = p2[0]
-        letra_3 = p3[0]
-        letra_4 = p4[0]
+    if enviar:
+        # Guardamos cada letra en una variable y las unimos en una sola cadena de 4 letras
+        r1 = p1[0]
+        r2 = p2[0]
+        r3 = p3[0]
+        r4 = p4[0]
+        respuesta_4_letras = r1 + r2 + r3 + r4
 
-        codigo_usuario = letra_1 + letra_2 + letra_3 + letra_4
-        st.info(f"Tu combinación obtenida es: **{codigo_usuario}**")
+        st.info(f"Tu código de respuestas es: **{respuesta_4_letras}**")
 
         try:
             df_personajes = cargar_personajes()
-            # Aseguramos que la columna de código esté en mayúsculas y sin espacios
-            df_personajes["Codigo"] = (
-                df_personajes["Codigo"].astype(str).str.strip().str.upper()
+
+            # Detectamos automáticamente la columna que contiene los códigos de 4 letras
+            # (Funciona si la columna se llama 'Codigo', 'Código', 'Configuracion' o si es la segunda columna)
+            col_codigo = None
+            for col in df_personajes.columns:
+                if col.lower() in [
+                    "codigo",
+                    "código",
+                    "configuracion",
+                    "configuración",
+                    "letras",
+                    "combinacion",
+                ]:
+                    col_codigo = col
+                    break
+            if col_codigo is None:
+                col_codigo = df_personajes.columns[1]
+
+            # Detectamos la columna del nombre del personaje
+            col_nombre = None
+            for col in df_personajes.columns:
+                if col.lower() in ["personaje", "nombre", "character"]:
+                    col_nombre = col
+                    break
+            if col_nombre is None:
+                col_nombre = df_personajes.columns[0]
+
+            # Normalizamos a mayúsculas y sin espacios para comparar sin fallos
+            df_personajes[col_codigo] = (
+                df_personajes[col_codigo].astype(str).str.strip().str.upper()
             )
 
-            # Filtrar personajes cuya configuración de 4 letras coincida con codigo_usuario
-            coincidencias = df_personajes[
-                df_personajes["Codigo"] == codigo_usuario
+            # Filtramos los personajes que coincidan con las 4 letras
+            resultado = df_personajes[
+                df_personajes[col_codigo] == respuesta_4_letras
             ]
 
-            if not coincidencias.empty:
-                st.success("¡Encontramos tu coincidencia en Dunder Mifflin!")
-                for _, row in coincidencias.iterrows():
-                    st.subheader(f"🎉 Eres: {row['Personaje']}")
-                    if "Descripcion" in row and pd.notna(row["Descripcion"]):
-                        st.write(row["Descripcion"])
-                    if "Imagen" in row and str(row["Imagen"]).startswith(
-                        "http"
-                    ):
-                        st.image(row["Imagen"], width=300)
+            if not resultado.empty:
+                st.success("¡Coincidencia encontrada!")
+                for _, fila in resultado.iterrows():
+                    st.subheader(f"🎉 Eres: {fila[col_nombre]}")
+                    # Si tienes columnas extra como Descripción o Imagen en Data_personajes, también las muestra:
+                    for extra_col in df_personajes.columns:
+                        if extra_col not in [col_nombre, col_codigo] and pd.notna(
+                            fila[extra_col]
+                        ):
+                            val = str(fila[extra_col]).strip()
+                            if val.startswith("http"):
+                                st.image(val, width=300)
+                            else:
+                                st.write(f"**{extra_col}:** {val}")
             else:
                 st.warning(
-                    f"Ningún personaje en la base de datos tiene asignada exactamente la combinación {codigo_usuario}."
+                    f"No se encontraron personajes con la combinación '{respuesta_4_letras}' en Data_personajes.xlsx."
                 )
 
         except Exception as e:
             st.error(
-                f"Error al leer la base de datos de personajes ('personajes.xlsx'). Verifica que tenga una columna llamada 'Personaje' y otra llamada 'Codigo'. Detalle: {e}"
+                f"Error al leer 'Data_personajes.xlsx'. Verifica que el archivo esté en GitHub. Detalle: {e}"
             )
