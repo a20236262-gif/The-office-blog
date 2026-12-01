@@ -93,15 +93,15 @@ if seccion == "Buscador de capítulos":
     st.header("🔍 Buscador de Capítulos")
 
     # Filtro por texto o selector desplegable
-    lista_titulos = df_capitulos["Título"].dropna().unique().tolist()
+    lista_titulos = df_episodios["Título"].dropna().unique().tolist()
     capitulo_seleccionado = st.selectbox(
         "Selecciona o escribe el nombre de un capítulo:", lista_titulos
     )
 
     if capitulo_seleccionado:
         # Filtrar la fila del capítulo elegido
-        info = df_capitulos[
-            df_capitulos["Título"] == capitulo_seleccionado
+        info = df_episodios[
+            df_episodios["Título"] == capitulo_seleccionado
         ].iloc[0]
 
         col1, col2 = st.columns([1, 2])
@@ -136,11 +136,11 @@ if seccion == "Buscador de capítulos":
                 st.write(f"**Escenas destacadas:** {info['Escenas destacadas']}")
 
             # Link de Bloopers
-            link_blooper = str(info["Bloopers"])
-            if link_blooper.startswith("http"):
-                st.link_button("🎬 Ver Bloopers en YouTube", link_blooper)
-            else:
-                st.caption("No hay enlace de bloopers disponible para este capítulo.")
+            #link_blooper = str(info["Bloopers"])
+            #if link_blooper.startswith("http"):
+                #st.link_button("🎬 Ver Bloopers en YouTube", link_blooper)
+            #else:
+                #st.caption("No hay enlace de bloopers disponible para este capítulo.")
 
 
 # ==============================================================================
