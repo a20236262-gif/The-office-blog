@@ -34,7 +34,7 @@ opciones = option_menu(
 if opciones == 'Buscador de capítulos':
     st.markdown("<h1 style='text-align: center; font-size: 50 px; color: black'>Buscador de capítulos</h1>", unsafe_allow_html=True)
 
-    lista_titulos = Data_episodios["Título"].dropna().unique().tolist()
+    lista_titulos = Data_episodios.xlsx["Título"].dropna().unique().tolist()
     capitulo_seleccionado = st.selectbox(
         "Selecciona o escribe el nombre de un capítulo:", lista_titulos
     )
