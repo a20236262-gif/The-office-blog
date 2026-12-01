@@ -48,10 +48,11 @@ st.set_page_config(
 
 @st.cache_data
 def cargar_episodios():
-    df = pd.read_excel("Data_episodios.xlsx")
+    df = pd.read_csv("Data_episodios.csv")
     # Limpiamos espacios ocultos al inicio o final de los encabezados
     df.columns = df.columns.str.strip()
     return df
+  
 
 
 @st.cache_data
