@@ -22,7 +22,7 @@ st.markdown("---")
 ### MENU HORIZONTAL
 # Elegimos el menú horizontal para hacerlo más parecido al softward de una computadroa clásica, propia de la estética de la serie.
 opciones = option_menu(
-    menu_title="Bienvenido oficinista! Selecciona una sección: ", 
+    menu_title="¡Bienvenido oficinista! Selecciona una sección: ", 
     options=['Buscador de capítulos', 'Temporadas', 'Ratings', '¿Qué personaje de The Office soy?'], 
       # link de repositorio de iconos: https://icons.getbootstrap.com 
       # Default index = primera sección en mostar   
@@ -32,39 +32,91 @@ opciones = option_menu(
 ### SECCIÓN 1: Buscador de capitulos
 
 if opciones == 'Buscador de capítulos':
-    st.markdown("<h1 style='text-align: center; font-size: 50 px; color: black'>Nombre del blog</h1>", unsafe_allow_html=True)
+    st.markdown("<h1 style='text-align: center; font-size: 50 px; color: black'>Buscador de capítulos</h1>", unsafe_allow_html=True)
+
+    lista_titulos = Data_episodios["Título"].dropna().unique().tolist()
+    capitulo_seleccionado = st.selectbox(
+        "Selecciona o escribe el nombre de un capítulo:", lista_titulos
+    )
+
+    if capitulo_seleccionado:
+        # Filtrar la fila del capítulo elegido
+        info = Data_episodios[
+            Data_episodios["Título"] == capitulo_seleccionado
+        ].iloc[0]
+
+        col1, col2 = st.columns([1, 2])
+
+        with col1:
+            # Mostrar imagen de portada
+            url_foto = str(info["Fotos de portada"])
+            if url_foto.startswith("http"):
+                st.image(url_foto, use_container_width=True)
+            else:
+                st.info("Imagen de portada no disponible.")
+
+        with col2:
+            st.subheader(f"{info['Título']}")
+            st.write(f"**Temporada:** {info['Temporada']}")
+            st.write(f"**Duración:** {info['Duración_min']} minutos")
+            st.write(f"**Fecha de emisión:** {info['Emision']}")
+            st.write(f"**Rating IMDb:** ⭐ {info['Ratings']} ({info['Votos']} votos)")
+
+            st.markdown("**Sinopsis:**")
+            st.write(info["Sinopsis"])
+
+            # Invitados (si existen)
+            if pd.notna(info["Invitados"]) and str(info["Invitados"]).strip() != "":
+                st.write(f"**Invitados especiales:** {info['Invitados']}")
+
+            # Escenas destacadas
+            if (
+                pd.notna(info["Escenas destacadas"])
+                and str(info["Escenas destacadas"]).strip() != ""
+            ):
+                st.write(f"**Escenas destacadas:** {info['Escenas destacadas']}")
+
+            # Link de Bloopers
+            #link_blooper = str(info["Bloopers"])
+            #if link_blooper.startswith("http"):
+                #st.link_button("🎬 Ver Bloopers en YouTube", link_blooper)
+            #else:
+                #st.caption("No hay enlace de bloopers disponible para este capítulo.")
+
+
+
 
     # Alumno a
-    col1, col2 = st.columns(2)
+    #col1, col2 = st.columns(2)
     
-    col1.image(" ", caption='Ellie', width=300)
+    #col1.image(" ", caption='Ellie', width=300)
 
-    texto = """
-    Aquí escribe una presentación creativa sobre ti.
-    ¿Quién eres? 
-    ¿De dónde eres? 
-    ¿Qué estudias?
-    ¿Qué te gusta de tu carrera? 
-    ¿Qué te gustaría hacer en el futuro?
-    ¿Qué te gusta hacer en tu tiempo libre?
-    """
-    col2.markdown(f"<div style='text-align: justify; font-size: 15px;'>{texto}</div>", unsafe_allow_html=True)
+    #texto = """
+    #Aquí escribe una presentación creativa sobre ti.
+    #¿Quién eres? 
+    #¿De dónde eres? 
+    #¿Qué estudias?
+    #¿Qué te gusta de tu carrera? 
+    #¿Qué te gustaría hacer en el futuro?
+    #¿Qué te gusta hacer en tu tiempo libre?
+    #"""
+    #col2.markdown(f"<div style='text-align: justify; font-size: 15px;'>{texto}</div>", unsafe_allow_html=True)
 
     # Alumno b
-    col1, col2 = st.columns(2)
+    #col1, col2 = st.columns(2)
     
-    texto_2 = """
-    Aquí escribe una presentación creativa sobre ti.
-    ¿Quién eres? 
-    ¿De dónde eres? 
-    ¿Qué estudias? 
-    ¿Qué te gusta de tu carrera? 
-    ¿Qué te gustaría hacer en el futuro? 
-    ¿Qué te gusta hacer en tu tiempo libre?
-    """
-    col1.markdown(f"<div style='text-align: justify; font-size: 15px;'>{texto_2}</div>", unsafe_allow_html=True)
+    #texto_2 = """
+    #Aquí escribe una presentación creativa sobre ti.
+    #¿Quién eres? 
+    #¿De dónde eres? 
+    #¿Qué estudias? 
+    #¿Qué te gusta de tu carrera? 
+    #¿Qué te gustaría hacer en el futuro? 
+    #¿Qué te gusta hacer en tu tiempo libre?
+    #"""
+    #col1.markdown(f"<div style='text-align: justify; font-size: 15px;'>{texto_2}</div>", unsafe_allow_html=True)
     
-    col2.image(" ", caption='Ellie', width=300)
+    #col2.image(" ", caption='Ellie', width=300)
     
 elif  opciones == 'Experiencia':
 
