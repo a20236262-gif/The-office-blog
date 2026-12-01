@@ -14,6 +14,12 @@ st.set_page_config(
     page_title="Fandom The Office", page_icon="📄", layout="wide"
 )
 
+### Cargamos nuestras bases de datos
+# Base de datos de los episodios
+df_episodios = pd.read_excel("Data_episodios.xlsx")
+# Base de datos de los personajes
+df_personajes = pd.read_excel("Data_personajes.xlsx")
+
 ### TÍTULO DEL BLOG
 st.title("Blog hecho por fans de The Office")
 st.markdown("---")
@@ -34,7 +40,7 @@ opciones = option_menu(
 if opciones == 'Buscador de capítulos':
     st.markdown("<h1 style='text-align: center; font-size: 50 px; color: black'>Buscador de capítulos</h1>", unsafe_allow_html=True)
 
-    lista_titulos = Data_episodios.xlsx["Título"].dropna().unique().tolist()
+    lista_titulos = df_episodios["Título"].dropna().unique().tolist()
     capitulo_seleccionado = st.selectbox(
         "Selecciona o escribe el nombre de un capítulo:", lista_titulos
     )
