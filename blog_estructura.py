@@ -80,7 +80,8 @@ st.set_page_config(
 # Elegimos el título 
 st.title("The Office: Página web hecha por fans")
 # El formato que viene por defercto
-st.markdown("---")
+#st.markdown("---")
+st.markdown("<h1 style='text-align: center; font-size: 100 px; color: black'/h1>", unsafe_allow_html=True)
 
 ### MENU HORIZONTAL
 # Elegimos el menú horizontal para hacerlo más parecido al softward de una computadroa clásica, propia de la estética de la serie.
