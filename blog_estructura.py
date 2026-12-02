@@ -5,10 +5,10 @@
 # python -m streamlit hello
 # python -m streamlit run PC4_duo.py
 
-#import streamlit as st
-#from streamlit_option_menu import option_menu
-#import streamlit.components.v1 as components
-#import pandas as pd
+import streamlit as st
+from streamlit_option_menu import option_menu
+import streamlit.components.v1 as components
+import pandas as pd
 
 #st.set_page_config(
     #page_title="Fandom The Office", page_icon="📄", layout="wide"
@@ -35,8 +35,8 @@
     #icons=['star-fill','star-fill', 'star-fill', 'star-fill'], 
     #menu_icon="cast", default_index=0, orientation="horizontal")
 
-import pandas as pd
-import streamlit as st
+#import pandas as pd
+#import streamlit as st
 
 # Configuración de la página
 st.set_page_config(
@@ -222,7 +222,7 @@ elif seccion == "Ratings":
 # ==============================================================================
 # 4. QUÉ PERSONAJE DE THE OFFICE SOY
 # ==============================================================================
-elif seccion == "Qué personaje de The Office soy":
+elif seccion == "¿Qué personaje de The Office soy?":
     st.header("🧠 ¿Qué personaje de The Office eres?")
     st.write(
         "Responde estas 4 preguntas para descubrir qué personaje coincide con tus respuestas."
