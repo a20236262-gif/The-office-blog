@@ -78,7 +78,7 @@ st.set_page_config(
 )
 
 # Título 
-st.title("🏢 Dunder Mifflin: Blog & Enciclopedia de The Office")
+st.title("The Office: Página web hecha por fans")
 st.markdown("---")
 
 ### MENU HORIZONTAL
