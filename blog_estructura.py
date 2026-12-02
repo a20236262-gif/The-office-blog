@@ -39,8 +39,8 @@ import pandas as pd
 #import streamlit as st
 
 # Configuración de la página
-st.set_page_config(
-    page_title="The Office - Blog Oficial", page_icon="🏢", layout="wide"
+#st.set_page_config(
+    #page_title="The Office - Blog Oficial", page_icon="🏢", layout="wide"
 )
 
 # --- FUNCIONES DE CARGA DE DATOS ---
