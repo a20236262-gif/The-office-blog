@@ -10,40 +10,9 @@ from streamlit_option_menu import option_menu
 import streamlit.components.v1 as components
 import pandas as pd
 
-#st.set_page_config(
-    #page_title="Fandom The Office", page_icon="📄", layout="wide"
-#)
-
-### Cargamos nuestras bases de datos
-# Base de datos de los episodios
-#df_episodios = pd.read_excel("Data_episodios.xlsx")
-# Base de datos de los personajes
-#df_personajes = pd.read_excel("Data_personajes.xlsx")
-
-### TÍTULO DEL BLOG
-#st.title("Blog hecho por fans de The Office")
-#st.markdown("---")
-
-
-### MENU HORIZONTAL
-# Elegimos el menú horizontal para hacerlo más parecido al softward de una computadroa clásica, propia de la estética de la serie.
-#opciones = option_menu(
-    #menu_title="¡Bienvenido oficinista! Selecciona una sección: ", 
-    #options=['Buscador de capítulos', 'Temporadas', 'Ratings', '¿Qué personaje de The Office soy?'], 
-      # link de repositorio de iconos: https://icons.getbootstrap.com 
-      # Default index = primera sección en mostar   
-    #icons=['star-fill','star-fill', 'star-fill', 'star-fill'], 
-    #menu_icon="cast", default_index=0, orientation="horizontal")
-
-#import pandas as pd
-#import streamlit as st
-
-# Configuración de la página
-#st.set_page_config(
-    #page_title="The Office - Blog Oficial", page_icon="🏢", layout="wide"
-#)
-
-# --- FUNCIONES DE CARGA DE DATOS ---
+# ==========================================
+#       FUNCIONES DE CARGA DE DATOS
+# ==========================================
 
 @st.cache_data
 def cargar_episodios():
@@ -68,7 +37,7 @@ except Exception as e:
     st.stop()
 
 # ========================================
-###    CONFIGURACIÓN DE LA PÁGINA 
+#      CONFIGURACIÓN DE LA PÁGINA 
 # ========================================
 # Establecemos el título de la página e ícono visible en la ventana de google
 # Como queremos que la extensión del contenido sea en todo el espacio colocamos "Layout=wide"
@@ -76,11 +45,9 @@ st.set_page_config(
     page_title="The Office blog", page_icon="📄", layout="wide"
 )
 
-# TÍTULO
-# Elegimos el título 
-#st.title("The Office: Página web hecha por fans")
-# El formato que viene por defercto
-#st.markdown("---")
+# TÍTULO ------------------------------
+# Elegimos el título "The Office: Página web hecha por fans" 
+# Configuramos el formato con "markdown" para establecer una tipografía acorde a la serie "Courier New"
 st.markdown(
     """
     <h1 style='text-align: center; font-size: 60 px; color: black; font-family: "Courier New", monospace;'>The Office: Página web hecha por fans</h1>
@@ -88,14 +55,14 @@ st.markdown(
     unsafe_allow_html=True
 )
 
-### MENU HORIZONTAL
+# MENU HORIZONTAL ----------------------------
 # Elegimos el menú horizontal para hacerlo más parecido al softward de una computadroa clásica, propia de la estética de la serie.
 opciones = option_menu(
     menu_title="¡Bienvenido oficinista! Selecciona una sección: ", 
     options=['Buscador de capítulos', 'Temporadas', 'Ratings', '¿Qué personaje de The Office soy?'], 
       # link de repositorio de iconos: https://icons.getbootstrap.com 
       # Default index = primera sección en mostar   
-    icons=['star-fill','star-fill', 'star-fill', 'star-fill'], 
+    icons=['search','star-fill', 'graph-up-arrow', 'person-vcard-fill'], 
     menu_icon="cast", default_index=0, orientation="horizontal")
 
 
