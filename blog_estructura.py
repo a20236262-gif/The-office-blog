@@ -45,7 +45,6 @@ import pandas as pd
 
 # --- FUNCIONES DE CARGA DE DATOS ---
 
-
 @st.cache_data
 def cargar_episodios():
     df = pd.read_csv("Data_episodios.csv")
@@ -53,14 +52,11 @@ def cargar_episodios():
     df.columns = df.columns.str.strip()
     return df
   
-
-
 @st.cache_data
 def cargar_personajes():
     df = pd.read_excel("Data_personajes.xlsx")
     df.columns = df.columns.str.strip()
     return df
-
 
 # Carga inicial verificando que los archivos existan
 try:
@@ -71,14 +67,19 @@ except Exception as e:
     )
     st.stop()
 
-
-# Configuración de la página
+# ========================================
+###    CONFIGURACIÓN DE LA PÁGINA 
+# ========================================
+# Establecemos el título de la página e ícono visible en la ventana de google
+# Como queremos que la extensión del contenido sea en todo el espacio colocamos "Layout=wide"
 st.set_page_config(
     page_title="The Office blog", page_icon="📄", layout="wide"
 )
 
-# Título 
+# TÍTULO
+# Elegimos el título 
 st.title("The Office: Página web hecha por fans")
+# El formato que viene por defercto
 st.markdown("---")
 
 ### MENU HORIZONTAL
