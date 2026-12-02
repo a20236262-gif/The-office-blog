@@ -71,6 +71,8 @@ except Exception as e:
     )
     st.stop()
 
+st.title("🏢 Dunder Mifflin: Blog & Enciclopedia de The Office")
+st.markdown("---")
 
 ### MENU HORIZONTAL
 # Elegimos el menú horizontal para hacerlo más parecido al softward de una computadroa clásica, propia de la estética de la serie.
@@ -95,8 +97,7 @@ opciones = option_menu(
     #],
 #)
 
-st.title("🏢 Dunder Mifflin: Blog & Enciclopedia de The Office")
-st.markdown("---")
+
 
 # ==============================================================================
 # 1. BUSCADOR DE CAPÍTULOS
