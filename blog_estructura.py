@@ -63,7 +63,7 @@ opciones = option_menu(
       # link de repositorio de iconos: https://icons.getbootstrap.com 
       # Default index = primera sección en mostar   
     icons=['search','calendar-check-fill', 'graph-up-arrow', 'person-vcard-fill'], 
-    menu_icon="cast", default_index=0, orientation="horizontal")
+    menu_icon="pc-display-horizontal", default_index=0, orientation="horizontal")
 
 
 # --- BARRA LATERAL (SIDEBAR) ---
