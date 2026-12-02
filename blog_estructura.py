@@ -41,7 +41,7 @@ import pandas as pd
 # Configuración de la página
 #st.set_page_config(
     #page_title="The Office - Blog Oficial", page_icon="🏢", layout="wide"
-)
+#)
 
 # --- FUNCIONES DE CARGA DE DATOS ---
 
