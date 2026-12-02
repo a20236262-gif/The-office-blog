@@ -71,6 +71,13 @@ except Exception as e:
     )
     st.stop()
 
+
+# Configuración de la página
+st.set_page_config(
+    page_title="The Office blog", page_icon="📄", layout="wide"
+)
+
+# Título 
 st.title("🏢 Dunder Mifflin: Blog & Enciclopedia de The Office")
 st.markdown("---")
 
