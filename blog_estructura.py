@@ -66,20 +66,6 @@ opciones = option_menu(
     menu_icon="pc-display-horizontal", default_index=0, orientation="horizontal")
 
 
-# --- BARRA LATERAL (SIDEBAR) ---
-#st.sidebar.title("📂 Menú del Blog")
-#seccion = st.sidebar.radio(
-    #"Selecciona una sección:",
-    #[
-        #"Buscador de capítulos",
-        #"Temporadas",
-        #"Ratings",
-        #"Qué personaje de The Office soy",
-    #],
-#)
-
-
-
 # ==============================================================================
 # 1. BUSCADOR DE CAPÍTULOS
 # ==============================================================================
@@ -100,7 +86,7 @@ if opciones == "Buscador de capítulos":
             # Imagen de portada
             url_imagen = str(info["Fotos de portada"]).strip()
             if url_imagen.startswith("http"):
-                st.image(url_imagen, use_container_width=True)
+                st.image(url_imagen, width=250)
             else:
                 st.info("Imagen de portada no disponible.")
 
