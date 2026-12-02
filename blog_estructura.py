@@ -82,9 +82,6 @@ opciones = option_menu(
     icons=['star-fill','star-fill', 'star-fill', 'star-fill'], 
     menu_icon="cast", default_index=0, orientation="horizontal")
 
-### TÍTULO DEL BLOG
-st.title("Blog hecho por fans de The Office")
-st.markdown("---")
 
 # --- BARRA LATERAL (SIDEBAR) ---
 #st.sidebar.title("📂 Menú del Blog")
@@ -104,7 +101,7 @@ st.markdown("---")
 # ==============================================================================
 # 1. BUSCADOR DE CAPÍTULOS
 # ==============================================================================
-if options == "Buscador de capítulos":
+if opciones == "Buscador de capítulos":
     st.header("🔍 Buscador de Capítulos")
 
     lista_titulos = df_episodios["Título"].dropna().unique().tolist()
