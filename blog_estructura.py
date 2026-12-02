@@ -71,9 +71,6 @@ except Exception as e:
     )
     st.stop()
 
-### TÍTULO DEL BLOG
-st.title("Blog hecho por fans de The Office")
-st.markdown("---")
 
 ### MENU HORIZONTAL
 # Elegimos el menú horizontal para hacerlo más parecido al softward de una computadroa clásica, propia de la estética de la serie.
@@ -84,6 +81,10 @@ opciones = option_menu(
       # Default index = primera sección en mostar   
     icons=['star-fill','star-fill', 'star-fill', 'star-fill'], 
     menu_icon="cast", default_index=0, orientation="horizontal")
+
+### TÍTULO DEL BLOG
+st.title("Blog hecho por fans de The Office")
+st.markdown("---")
 
 # --- BARRA LATERAL (SIDEBAR) ---
 #st.sidebar.title("📂 Menú del Blog")
