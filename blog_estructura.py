@@ -62,7 +62,7 @@ opciones = option_menu(
     options=['Buscador de capítulos', 'Temporadas', 'Ratings', '¿Qué personaje de The Office soy?'], 
       # link de repositorio de iconos: https://icons.getbootstrap.com 
       # Default index = primera sección en mostar   
-    icons=['search','star-fill', 'graph-up-arrow', 'person-vcard-fill'], 
+    icons=['search','tv-fill', 'graph-up-arrow', 'person-vcard-fill'], 
     menu_icon="cast", default_index=0, orientation="horizontal")
 
 
