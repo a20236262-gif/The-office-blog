@@ -71,17 +71,27 @@ except Exception as e:
     )
     st.stop()
 
+### MENU HORIZONTAL
+# Elegimos el menú horizontal para hacerlo más parecido al softward de una computadroa clásica, propia de la estética de la serie.
+opciones = option_menu(
+    menu_title="¡Bienvenido oficinista! Selecciona una sección: ", 
+    options=['Buscador de capítulos', 'Temporadas', 'Ratings', '¿Qué personaje de The Office soy?'], 
+      # link de repositorio de iconos: https://icons.getbootstrap.com 
+      # Default index = primera sección en mostar   
+    icons=['star-fill','star-fill', 'star-fill', 'star-fill'], 
+    menu_icon="cast", default_index=0, orientation="horizontal")
+
 # --- BARRA LATERAL (SIDEBAR) ---
-st.sidebar.title("📂 Menú del Blog")
-seccion = st.sidebar.radio(
-    "Selecciona una sección:",
-    [
-        "Buscador de capítulos",
-        "Temporadas",
-        "Ratings",
-        "Qué personaje de The Office soy",
-    ],
-)
+#st.sidebar.title("📂 Menú del Blog")
+#seccion = st.sidebar.radio(
+    #"Selecciona una sección:",
+    #[
+        #"Buscador de capítulos",
+        #"Temporadas",
+        #"Ratings",
+        #"Qué personaje de The Office soy",
+    #],
+#)
 
 st.title("🏢 Dunder Mifflin: Blog & Enciclopedia de The Office")
 st.markdown("---")
