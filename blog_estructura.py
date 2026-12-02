@@ -146,7 +146,7 @@ if opciones == "Buscador de capítulos":
 # ==============================================================================
 # 2. TEMPORADAS
 # ==============================================================================
-elif options == "Temporadas":
+elif opciones == "Temporadas":
     st.header("📺 Guía por Temporadas")
 
     temporadas = sorted(df_episodios["Temporada"].dropna().unique().tolist())
@@ -186,7 +186,7 @@ elif options == "Temporadas":
 # ==============================================================================
 # 3. RATINGS
 # ==============================================================================
-elif options == "Ratings":
+elif opciones == "Ratings":
     st.header("⭐ Top 10 Capítulos con Mayor Rating")
 
     # Ordenamos descendentemente por Ratings y extraemos los 10 mejores
@@ -224,7 +224,7 @@ elif options == "Ratings":
 # ==============================================================================
 # 4. QUÉ PERSONAJE DE THE OFFICE SOY
 # ==============================================================================
-elif options == "¿Qué personaje de The Office soy?":
+elif opciones == "¿Qué personaje de The Office soy?":
     st.header("🧠 ¿Qué personaje de The Office eres?")
     st.write(
         "Responde estas 4 preguntas para descubrir qué personaje coincide con tus respuestas."
