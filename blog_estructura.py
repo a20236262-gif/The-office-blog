@@ -101,21 +101,27 @@ if opciones == "Buscador de capítulos":
             else:
                 st.info("Imagen de portada no disponible.")
     # Columna 2: Información ---------------------------
-        with col2:
-            # Establecemos un subencabezado con Streamlit que contenga Temporada, Número de capitulo y Título
-            # Para que la información pertenezca al capitulo elegido, evocamos por columnas: ['Temporada'],['Capítulo'],['Título'] con slicing.
-            # Establecemos dicha información en un f'string.
+        with col2:           
+            # Establecemos dicha información en cada fila con f'string.
+            # En la 1ra fila irá el título elegido, recogido de la columna ['Título'] con slicing
+            # usamos la función st.title para que tenga un tamaño predominante
             st.title(f"{info['Título']}")
-            #st.subheader(f"{info['Título']}")
+            # En la 2da fila irá la Temporada y Número de episodio
+            # lo establecemos un sub-encabezado con Streamlit
+            # Para que la información corresponda al capitulo elegido, evocamos por columnas: ['Temporada'] y ['Capítulo'] con slicing.
             st.subheader(f"Temporada {info['Temporada']} | Episodio{info['Capítulo']}")
-            #st.write(f"**Temporada:** {info['Temporada']} | **Capítulo:** {info['Capítulo']}")
+            # En la 3ra y 4ta fila irá la fecha de emisión y duración del episodio
+            # usamos la función st.write para que tenga tamaño y formato de texto
             st.write(f"**Fecha de emisión:** {info['Emision']}")
             st.write(f"**Duración:** {info['Duración_min']} minutos")
-
+            # En la 5ta fila irá el subtítulo "Sinopsis"
             st.markdown("**Sinopsis:**")
+            # Y por separado, en la 6ta fila el contenido de la columna sinopsis de la base de datos.
             st.write(info["Sinopsis"])
-
-            # Escenas destacadas (si es un link muestra botón, si es texto lo muestra directo)
+            
+            # Escena Destacada ---------------------------------
+            # si es en la base de datos, dicha fila cuenta con contenido en la columna "Escenas destacadas"
+            # un link muestrará un botón, si es texto lo muestra directo)
             if (
                 "Escenas destacadas" in info
                 and pd.notna(info["Escenas destacadas"])
