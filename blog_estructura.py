@@ -237,24 +237,7 @@ elif opciones == "Guía de temporadas":
     # ocultamos los índices de las filas
     hide_index=True,
 )
- # ---
-        # Función auxiliar para extraer el ID de YouTube y obtener su portada
-                #def obtener_miniatura_youtube(url):
-                    #if pd.isna(url):
-                        #return None
-                    #url_str = str(url).strip()
-                    #if not url_str:
-                        #return None
-
-                    #match = re.search(
-                        #r"(?:v=|/v/|/embed/|/shorts/|youtu\.be/)([A-Za-z0-9_-]{11})",
-                        #url_str,
-                    #)
-                    #if match:
-                        #video_id = match.group(1)
-                        #return f"https://img.youtube.com/vi/{video_id}/hqdefault.jpg"
-                    #return None
-
+ #---
         st.divider()
 
         # Momento musical de la temporada (Data_musical.csv)
