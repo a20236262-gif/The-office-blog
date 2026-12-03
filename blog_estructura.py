@@ -69,22 +69,25 @@ opciones = option_menu(
 # ==============================================================================
 # 1. BUSCADOR DE CAPÍTULOS
 # ==============================================================================
+ # Establecemos condicionales para cada sección, siendo la primera "Buscador de capítulos"
+ # Definimos las características estéticas subtítulo de la primera sección con st.markdown:
+     # etiqueta <h2> para definirlo como subtítulo 
+     # Estilo de la fuente "Courier New" por su similitud a la tipografía del logo de la serie.
 if opciones == "Buscador de capítulos":
     st.markdown(
         """<h2 style='font-family: "Courier New", monospace;'>🔍 Buscador de Capítulos</h2>""",
         unsafe_allow_html=True
     )
-    #st.header("🔍 Buscador de Capítulos")
-
+ # 
     lista_titulos = df_episodios["Título"].dropna().unique().tolist()
     capitulo_elegido = st.selectbox(
-        "Busca o selecciona un capítulo:", lista_titulos
+        "Busca y selecciona un capítulo:", lista_titulos
     )
 
     if capitulo_elegido:
         info = df_episodios[df_episodios["Título"] == capitulo_elegido].iloc[0]
 
-        col1, col2 = st.columns([1, 2])
+        col1, col2 = st.columns([1, 1])
 
         with col1:
             # Imagen de portada
