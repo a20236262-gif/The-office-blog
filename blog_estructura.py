@@ -144,7 +144,7 @@ if opciones == "Buscador de capítulos":
                     st.video(escena, width=360)
                     
 # ==============================================================================
-# 2. TEMPORADAS
+# 2. GUÍA DE TEMPORADAS
 # ==============================================================================
  # Establecemos condicionales para cada sección, siendo la segunda "Guía de temporadas"
 elif opciones == "Guía de temporadas":
