@@ -323,7 +323,7 @@ elif opciones == "¿Qué personaje de The Office soy?":
 
         enviar = st.form_submit_button("Ver mi resultado")
 
-if enviar:
+    if enviar:
     # Extrae la letra dentro del paréntesis inicial de cada opción: "(E): ..." -> "E"
     r1 = p1.split(")")[0].replace("(", "").strip().upper()
     r2 = p2.split(")")[0].replace("(", "").strip().upper()
