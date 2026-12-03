@@ -11,7 +11,7 @@ import streamlit.components.v1 as components
 import pandas as pd
 
 # ==========================================
-#       FUNCIONES DE CARGA DE DATOS
+#            CARGA DE DATOS
 # ==========================================
 
 @st.cache_data
@@ -81,12 +81,12 @@ if opciones == "Buscador de capítulos":
     )
  # Buscador ------------------------------------- 
     # Filtramos filas válidas para evitar errores con valores vacíos
-    df_validos = df_episodios.dropna(subset=["Título", "Temporada", "Capítulo"]).copy()
+    df_validos = df_episodios.dropna(subset=["Título", "Temporada", "Episodio"]).copy()
 
     # Creamos una etiqueta con el formato T1 E1 - Título
     df_validos["Etiqueta"] = df_validos.apply(
         # axis=1 para que la operación recorra a lo largo de la fila
-        lambda row: f"T{int(row['Temporada'])} E{int(row['Capítulo'])} - {row['Título']}",
+        lambda row: f"T{int(row['Temporada'])} E{int(row['Episodio'])} - {row['Título']}",
         axis=1
     )
 
@@ -121,7 +121,7 @@ if opciones == "Buscador de capítulos":
             # En la 2da fila irá la Temporada y Número de episodio
             # lo establecemos un sub-encabezado con Streamlit
             # Para que la información corresponda al capitulo elegido, evocamos por columnas: ['Temporada'] y ['Capítulo'] con slicing.
-            st.subheader(f"Temporada {info['Temporada']} | Episodio{info['Capítulo']}")
+            st.subheader(f"Temporada {info['Temporada']} | Episodio{info['Episodio']}")
             # En la 3ra y 4ta fila irá la fecha de emisión y duración del episodio
             # usamos la función st.write para que tenga tamaño y formato de texto
             st.write(f"**Fecha de emisión:** {info['Emision']}")
@@ -164,7 +164,7 @@ elif opciones == "Guía de temporadas":
     # Ordenamos los episodios por temporada
     df_temp = df_episodios[
         df_episodios["Temporada"] == temp_seleccionada
-    ].sort_values(by="Capítulo")
+    ].sort_values(by="Episodio")
 
     # Calculamos la duración total de la temporada 
     duracion_total = df_temp["Duración_min"].sum()
@@ -188,9 +188,9 @@ elif opciones == "Guía de temporadas":
  # Creamos una tabla -----------------------------------
     st.subheader(f"Listado de capítulos - Temporada {temp_seleccionada}")
     # Contenido de la tabla
-    # Contendrá el capítulo
+    # Contendrá el episodio, título, duración en minutos, rating, imagen.
     columnas_tabla = [
-        "Capítulo",
+        "Episodio",
         "Título",
         "Duración_min",
         "Emision",
@@ -232,7 +232,7 @@ elif opciones == "Ratings":
     st.subheader("Cuadro de los 10 mejores capítulos")
     columnas_top = [
         "Temporada",
-        "Capítulo",
+        "Episodio",
         "Título",
         "Ratings",
         "Votos",
