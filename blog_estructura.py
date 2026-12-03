@@ -185,7 +185,7 @@ elif opciones == "Guía de temporadas":
         f"{int(duracion_total)} min ({horas}h {minutos}m)",
     )
  
- # Creamos una tabla -----------------------------------
+ # Creamos una tabla ---------------------------------------
     st.subheader(f"Listado de capítulos - Temporada {temp_seleccionada}")
     # Contenido de la tabla
     # Contendrá el episodio, título, duración en minutos, rating, imagen.
@@ -218,30 +218,39 @@ elif opciones == "Guía de temporadas":
 # ==============================================================================
 # 3. RATINGS
 # ==============================================================================
+# Establecemos condicionales para cada sección, siendo la tercera "Ratings"
 elif opciones == "Ratings":
-    st.header("📈 Top 10 capítulos con mayor Rating")
-
+    # Definimos las características estéticas del subtítulo de la tercera sección con st.markdown:
+       # etiqueta <h3> para definirlo como subtítulo pequeño
+       # Estilo de la fuente "Courier New" por su similitud a la tipografía del logo de la serie.
+    st.markdown(
+        """<h3 style='font-family: "Courier New", monospace;'>📈 Capítulos con mayor Rating</h3>""",
+        unsafe_allow_html=True
+    )
+ # Filtramos los datos del rating -------------------------------
     # Ordenamos descendentemente por Ratings y extraemos los 10 mejores
     top_10 = (
         df_episodios.sort_values(by="Ratings", ascending=False)
+        # solo mostramos los 10 con mayor rating
         .head(10)
         .reset_index(drop=True)
     )
     top_10.index = top_10.index + 1  # Numeración del 1 al 10
 
-    st.subheader("Cuadro de los 10 mejores capítulos")
+ # Creamos una tabla ------------------------------------------
+    st.subheader("Top 10 capítulos con más rating")
     columnas_top = [
         "Temporada",
         "Episodio",
         "Título",
         "Ratings",
         "Votos",
-        "Viewership",
         "Emision",
     ]
     st.table(top_10[columnas_top])
-
-    st.subheader("📊 Gráfico de Ratings")
+ 
+ # Imagen de rating por temporada -----------------------------
+    st.subheader("📊 Rating por temporada")
     try:
         st.image(
             "grafico_ratings.jpg",
