@@ -87,13 +87,15 @@ if opciones == "Buscador de capítulos":
     if capitulo_elegido:
         info = df_episodios[df_episodios["Título"] == capitulo_elegido].iloc[0]
 
+        # Dividimos el espacio de la pantalla en dos columnas: col1 y col2
+        # Establecemos los tamaños de las columnas en proporción de 1.5 y 2
         col1, col2 = st.columns([1.5, 2])
 
         with col1:
             # Imagen de portada
             url_imagen = str(info["Fotos de portada"]).strip()
             if url_imagen.startswith("http"):
-                st.image(url_imagen, width=1200)
+                st.image(url_imagen, width=True)
             else:
                 st.info("Imagen de portada no disponible.")
 
