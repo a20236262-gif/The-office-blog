@@ -95,7 +95,7 @@ if opciones == "Buscador de capítulos":
             # Imagen de portada
             url_imagen = str(info["Fotos de portada"]).strip()
             if url_imagen.startswith("http"):
-                st.image(url_imagen, width=True)
+                st.image(url_imagen, use_container_width=True)
             else:
                 st.info("Imagen de portada no disponible.")
 
