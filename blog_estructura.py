@@ -41,6 +41,7 @@ except Exception as e:
 # ========================================
 # Establecemos el título de la página e ícono visible en la ventana de google
 # Como queremos que la extensión del contenido sea en todo el espacio colocamos "Layout=wide"
+# Buscamos los íconos en Bootstrap: https://icons.getbootstrap.com/
 st.set_page_config(
     page_title="The Office blog", page_icon="📄", layout="wide"
 )
@@ -59,10 +60,10 @@ st.markdown(
 # Elegimos el menú horizontal para hacerlo más parecido al softward de una computadroa clásica, propia de la estética de la serie.
 opciones = option_menu(
     menu_title="¡Bienvenido oficinista! Selecciona una sección: ", 
-    options=['Buscador de capítulos', 'Temporadas', 'Ratings', '¿Qué personaje de The Office soy?'], 
+    options=['Buscador de capítulos', 'Guía de temporadas', 'Ratings', '¿Qué personaje de The Office soy?'], 
       # link de repositorio de iconos: https://icons.getbootstrap.com 
       # Default index = primera sección en mostar   
-    icons=['search','calendar-check-fill', 'graph-up-arrow', 'person-vcard-fill'], 
+    icons=['search','star-fill', 'graph-up-arrow', 'person-vcard-fill'], 
     menu_icon="pc-display-horizontal", default_index=0, orientation="horizontal")
 
 
@@ -71,8 +72,8 @@ opciones = option_menu(
 # ==============================================================================
  # Establecemos condicionales para cada sección, siendo la primera "Buscador de capítulos"
 if opciones == "Buscador de capítulos":
-    # Definimos las características estéticas subtítulo de la primera sección con st.markdown:
-       # etiqueta <h2> para definirlo como subtítulo 
+    # Definimos las características estéticas del subtítulo de la primera sección con st.markdown:
+       # etiqueta <h3> para definirlo como subtítulo pequeño
        # Estilo de la fuente "Courier New" por su similitud a la tipografía del logo de la serie.
     st.markdown(
         """<h3 style='font-family: "Courier New", monospace;'>🔍 Buscador de Capítulos</h3>""",
@@ -147,25 +148,41 @@ if opciones == "Buscador de capítulos":
 # ==============================================================================
 # 2. TEMPORADAS
 # ==============================================================================
-elif opciones == "Temporadas":
-    st.header("📺 Guía por Temporadas")
-
+ # Establecemos condicionales para cada sección, siendo la segunda "Guía de temporadas"
+elif opciones == "Guía de temporadas":
+    # Definimos las características estéticas del subtítulo de la segunda sección con st.markdown:
+       # etiqueta <h3> para definirlo como subtítulo pequeño
+       # Estilo de la fuente "Courier New" por su similitud a la tipografía del logo de la serie.
+    st.markdown(
+        """<h3 style='font-family: "Courier New", monospace;'>⭐ Guía por Temporadas</h3>""",
+        unsafe_allow_html=True
+    )
+ # Buscador -------------------------------------------     
+    
     temporadas = sorted(df_episodios["Temporada"].dropna().unique().tolist())
     temp_seleccionada = st.selectbox("Elige una temporada:", temporadas)
 
-    # Filtramos y ordenamos por número de capítulo
+ # Filtramos la información ---------------------------
+    # Ordenamos los episodios por temporada
     df_temp = df_episodios[
         df_episodios["Temporada"] == temp_seleccionada
     ].sort_values(by="Capítulo")
 
-    # Cálculo de duración total de la temporada
+    # Calculamos la duración total de la temporada 
     duracion_total = df_temp["Duración_min"].sum()
     horas = int(duracion_total // 60)
     minutos = int(duracion_total % 60)
 
-    col_m1, col_m2 = st.columns(2)
-    col_m1.metric("Cantidad de capítulos", len(df_temp))
-    col_m2.metric(
+ # Organizamos el espacio -----------------------------
+    # dividimos el ancho de la pantalla en dos columnas: col_1 y col_2
+    col_1, col_2 = st.columns(2)
+    # en col_1 colocamo un indicador (métrica) 
+    # el cual indicará el texto "Cantidad de capítulos" y el conteo (len) de los capitulos 
+    col_1.metric("Cantidad de capítulos", len(df_temp))
+    # en col_2 colocamo un indicador (métrica) 
+    # el cual indicará el texto "Duración total de la temporada" 
+    # y la sumatoria previa de la duración en minutos (duracion_total) y horas (horas + minutos)
+    col_2.metric(
         "Duración total de la temporada",
         f"{int(duracion_total)} min ({horas}h {minutos}m)",
     )
@@ -177,7 +194,7 @@ elif opciones == "Temporadas":
         "Duración_min",
         "Emision",
         "Ratings",
-        "Sinopsis",
+        "Fotos de portada",
     ]
     st.dataframe(
         df_temp[columnas_tabla].reset_index(drop=True),
