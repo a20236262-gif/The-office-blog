@@ -237,8 +237,8 @@ elif opciones == "Guía de temporadas":
     # ocultamos los índices de las filas
     hide_index=True,
 )
- #---
-        st.divider()
+#---
+    st.divider()
 
         # Momento musical de la temporada (Data_musical.csv)
         st.markdown("### 🎵 Momento musical")
