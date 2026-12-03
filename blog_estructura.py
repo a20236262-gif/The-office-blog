@@ -324,56 +324,56 @@ elif opciones == "¿Qué personaje de The Office soy?":
         enviar = st.form_submit_button("Ver mi resultado")
 
     if enviar:
-    # Extrae la letra dentro del paréntesis inicial de cada opción: "(E): ..." -> "E"
-    r1 = p1.split(")")[0].replace("(", "").strip().upper()
-    r2 = p2.split(")")[0].replace("(", "").strip().upper()
-    r3 = p3.split(")")[0].replace("(", "").strip().upper()
-    r4 = p4.split(")")[0].replace("(", "").strip().upper()
+        # Extrae la letra dentro del paréntesis inicial de cada opción: "(E): ..." -> "E"
+        r1 = p1.split(")")[0].replace("(", "").strip().upper()
+        r2 = p2.split(")")[0].replace("(", "").strip().upper()
+        r3 = p3.split(")")[0].replace("(", "").strip().upper()
+        r4 = p4.split(")")[0].replace("(", "").strip().upper()
 
-    mbti_usuario = r1 + r2 + r3 + r4
-    st.info(f"Tu tipo MBTI resultante es: **{mbti_usuario}**")
+        mbti_usuario = r1 + r2 + r3 + r4
+        st.info(f"Tu tipo MBTI resultante es: **{mbti_usuario}**")
 
-    try:
-        df_personajes = cargar_personajes().copy()
+        try:
+            df_personajes = cargar_personajes().copy()
 
-        # Limpiamos espacios y pasamos a mayúsculas la columna MBTI del Excel
-        df_personajes["MBTI_limpio"] = (
+            # Limpiamos espacios y pasamos a mayúsculas la columna MBTI del Excel
+            df_personajes["MBTI_limpio"] = (
             df_personajes["MBTI"].astype(str).str.strip().str.upper()
-        )
-
-        coincidencias = df_personajes[df_personajes["MBTI_limpio"] == mbti_usuario]
-
-        if not coincidencias.empty:
-            st.success(f"¡Tienes coincidencia con {len(coincidencias)} personaje(s)!")
-
-            for _, fila in coincidencias.iterrows():
-                col_img, col_datos = st.columns([1, 4])
-
-                with col_img:
-                    if pd.notna(fila["Imagen"]) and str(fila["Imagen"]).strip().startswith("http"):
-                        st.image(str(fila["Imagen"]).strip(), use_container_width=True)
-                    else:
-                        st.info("Sin imagen disponible.")
-
-                with col_datos:
-                    personaje = str(fila["Personaje"])
-                    actor = str(fila["Actor"])
-                    mbti = str(fila["MBTI"]).strip()
-                    descripcion = str(fila["Descripción"]).strip() 
-                    
-                    # Agregamos texto con f'string
-                    st.subheader(f"👤 {personaje[:40]} ({mbti})")
-                    st.write(f"**Personaje:** {personaje}")
-                    st.write(f"**Actor:** {actor}")
-                    st.write(f"**MBTI:** {mbti}")
-                    st.write(f"**Descripción:** {descripcion}")
-
-                st.divider()
-            
-        else:
-            st.warning(
-                f"No se encontró un personaje exacto con el código **{mbti_usuario}** en `Data_personajes.xlsx`."
             )
 
-    except Exception as e:
-        st.error(f"Error al buscar el personaje en Data_personajes.xlsx: {e}")
+            coincidencias = df_personajes[df_personajes["MBTI_limpio"] == mbti_usuario]
+
+            if not coincidencias.empty:
+                st.success(f"¡Tienes coincidencia con {len(coincidencias)} personaje(s)!")
+
+                for _, fila in coincidencias.iterrows():
+                    col_img, col_datos = st.columns([1, 4])
+
+                    with col_img:
+                        if pd.notna(fila["Imagen"]) and str(fila["Imagen"]).strip().startswith("http"):
+                            st.image(str(fila["Imagen"]).strip(), use_container_width=True)
+                        else:
+                            st.info("Sin imagen disponible.")
+
+                    with col_datos:
+                        personaje = str(fila["Personaje"])
+                        actor = str(fila["Actor"])
+                        mbti = str(fila["MBTI"]).strip()
+                        descripcion = str(fila["Descripción"]).strip() 
+                    
+                        # Agregamos texto con f'string
+                        st.subheader(f"👤 {personaje[:40]} ({mbti})")
+                        st.write(f"**Personaje:** {personaje}")
+                        st.write(f"**Actor:** {actor}")
+                        st.write(f"**MBTI:** {mbti}")
+                        st.write(f"**Descripción:** {descripcion}")
+
+                    st.divider()
+            
+            else:
+                st.warning(
+                    f"No se encontró un personaje exacto con el código **{mbti_usuario}** en `Data_personajes.xlsx`."
+                )
+
+        except Exception as e:
+            st.error(f"Error al buscar el personaje en Data_personajes.xlsx: {e}")
