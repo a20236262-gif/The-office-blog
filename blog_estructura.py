@@ -70,7 +70,8 @@ opciones = option_menu(
 # 1. BUSCADOR DE CAPÍTULOS
 # ==============================================================================
 if opciones == "Buscador de capítulos":
-    st.header("🔍 Buscador de Capítulos")
+    st.markdown("<h2 style='font-family: "Courier New", monospace;'>🔍 Buscador de Capítulos</h2>", unsafe_allow_html=True)
+    #st.header("🔍 Buscador de Capítulos")
 
     lista_titulos = df_episodios["Título"].dropna().unique().tolist()
     capitulo_elegido = st.selectbox(
