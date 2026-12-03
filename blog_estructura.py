@@ -70,20 +70,21 @@ opciones = option_menu(
 # 1. BUSCADOR DE CAPÍTULOS
 # ==============================================================================
  # Establecemos condicionales para cada sección, siendo la primera "Buscador de capítulos"
- # Definimos las características estéticas subtítulo de la primera sección con st.markdown:
-     # etiqueta <h2> para definirlo como subtítulo 
-     # Estilo de la fuente "Courier New" por su similitud a la tipografía del logo de la serie.
 if opciones == "Buscador de capítulos":
+    # Definimos las características estéticas subtítulo de la primera sección con st.markdown:
+       # etiqueta <h2> para definirlo como subtítulo 
+       # Estilo de la fuente "Courier New" por su similitud a la tipografía del logo de la serie.
     st.markdown(
         """<h3 style='font-family: "Courier New", monospace;'>🔍 Buscador de Capítulos</h3>""",
         unsafe_allow_html=True
     )
- 
+ # Buscador ------------------------------------- 
     # Filtramos filas válidas para evitar errores con valores vacíos
     df_validos = df_episodios.dropna(subset=["Título", "Temporada", "Capítulo"]).copy()
 
-    # Creamos la etiqueta con el formato T1 E1 - Título
+    # Creamos una etiqueta con el formato T1 E1 - Título
     df_validos["Etiqueta"] = df_validos.apply(
+        # axis=1 para que la operación recorra a lo largo de la fila
         lambda row: f"T{int(row['Temporada'])} E{int(row['Capítulo'])} - {row['Título']}",
         axis=1
     )
@@ -95,19 +96,7 @@ if opciones == "Buscador de capítulos":
 
     if capitulo_elegido:
         info = df_validos[df_validos["Etiqueta"] == capitulo_elegido].iloc[0]
-    
-    
-    # 
-    #lista_titulos = df_episodios["Título"].dropna().unique().tolist()
-    #capitulo_elegido = st.selectbox(
-        #"Busca y selecciona un capítulo:", lista_titulos
-    #)
-
-    #if capitulo_elegido:
-        #info = df_episodios[df_episodios["Título"] == capitulo_elegido].iloc[0]
-
-
-    
+        
     
     # Dividimos el espacio de la pantalla en dos columnas: col1 y col2
         # Establecemos los tamaños de las columnas en proporción de 1.5 y 2
