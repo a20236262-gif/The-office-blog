@@ -277,12 +277,14 @@ elif opciones == "¿Qué personaje de The Office soy?":
     # Describimos en qué consiste el test
     # usamos la función st.write para que tenga tamaño y formato de texto
     st.write(
-        "El siguiente test está basado en el Indicador de Tipo de Myers-Briggs (MBTI). 
+        """
+        El siguiente test está basado en el Indicador de Tipo de Myers-Briggs (MBTI). 
         Este modelo clasifica la personalidad en 16 tipos distintos utilizando cuatro 
         pares de preferencias. Cada uno describe una forma fundamental en que te 
         orientas en el mundo: de dónde obtienes energía, cómo captas información, cómo 
         tomas decisiones y cómo organizas tu vida. No tomar el test de esta página web 
-        como sustituto de una evaluación profesional."
+        como sustituto de una evaluación profesional.
+        """
     )
  
  # Preguntas del test --------------------------------------------------------
