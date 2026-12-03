@@ -265,116 +265,96 @@ elif opciones == "Ratings":
 # ==============================================================================
 # 4. QUÉ PERSONAJE DE THE OFFICE SOY
 # ==============================================================================
+# Establecemos condicionales para cada sección, siendo la cuarta "¿Qué personaje de The Office soy?"
 elif opciones == "¿Qué personaje de The Office soy?":
-    st.header("🧠 ¿Qué personaje de The Office eres?")
-    st.write(
-        "Responde estas 4 preguntas para descubrir qué personaje coincide con tus respuestas."
+    # Definimos las características estéticas del subtítulo de la cuarta sección con st.markdown:
+       # etiqueta <h3> para definirlo como subtítulo pequeño
+       # Estilo de la fuente "Courier New" por su similitud a la tipografía del logo de la serie.
+    st.markdown(
+        """<h3 style='font-family: "Courier New", monospace;'>🪪 ¿Qué personaje de The Office soy?</h3>""",
+        unsafe_allow_html=True
     )
-
+    # Describimos en qué consiste el test
+    # usamos la función st.write para que tenga tamaño y formato de texto
+    st.write(
+        "El siguiente test está basado en el Indicador de Tipo de Myers-Briggs (MBTI). 
+        Este modelo clasifica la personalidad en 16 tipos distintos utilizando cuatro 
+        pares de preferencias. Cada uno describe una forma fundamental en que te 
+        orientas en el mundo: de dónde obtienes energía, cómo captas información, cómo 
+        tomas decisiones y cómo organizas tu vida. No tomar el test de esta página web 
+        como sustituto de una evaluación profesional."
+    )
+ 
+ # Preguntas del test --------------------------------------------------------
     with st.form("form_personaje"):
         p1 = st.radio(
-            "1. En una reunión larga de oficina, tú prefieres:",
+            "1. ¿En qué espacio estás más comodo y sientes que recargas tus energías?",
             [
-                "A: Hacer bromas o distraer al resto",
-                "B: Seguir las reglas y tomar notas seriamente",
+                "(E): Obtengo energía de la intercacción social y el entorno externo.",
+                "(I): Prefiero mantenerme en grupos pequeños y aprecio los momentos de reflexión e introspección.",
             ],
         )
 
         p2 = st.radio(
-            "2. Ante una crisis inesperada en el trabajo:",
+            "2. ¿A qué recursos prestas más atención para obtener información de la realidad?",
             [
-                "A: Entras en pánico o haces un drama",
-                "B: Mantienes la calma y buscas una solución práctica",
+                "(S): A los hechos concretos, detalles y mi experiencia directa.",
+                "(N): A los patrones, conceptos abstractos y posibilidades futuras.",
             ],
         )
 
         p3 = st.radio(
-            "3. Respecto a tu ambición laboral:",
+            "3. ¿Qué priorizas cuando debes tomar decisiones?",
             [
-                "A: Quieres ser el jefe y tener el control",
-                "B: Solo quieres cumplir tu horario e irte a casa",
+                "(T): La lógica, el análisis objetivo y la consistencia.",
+                "(F): Los valores personales, la empatía y el impacto en los demás.",
             ],
         )
 
         p4 = st.radio(
-            "4. En los descansos dentro de la oficina:",
+            "4. ¿Cómo prefieres organizar tu vida?",
             [
-                "A: Te gusta socializar y chismear en la cocina",
-                "B: Prefieres quedarte tranquilo en tu escritorio",
+                "(J): Con estructura, planificación y cierre.",
+                "(P): Con flexibilidad, espontaneidad y manteniendo las opciones abiertas.",
             ],
         )
 
         enviar = st.form_submit_button("Ver mi resultado")
 
-    if enviar:
-        # Guardamos cada letra en una variable y las unimos en una sola cadena de 4 letras
-        r1 = p1[0]
-        r2 = p2[0]
-        r3 = p3[0]
-        r4 = p4[0]
-        respuesta_4_letras = r1 + r2 + r3 + r4
+if enviar:
+    # Extrae la letra dentro del paréntesis inicial de cada opción: "(E): ..." -> "E"
+    r1 = p1.split(")")[0].replace("(", "").strip().upper()
+    r2 = p2.split(")")[0].replace("(", "").strip().upper()
+    r3 = p3.split(")")[0].replace("(", "").strip().upper()
+    r4 = p4.split(")")[0].replace("(", "").strip().upper()
 
-        st.info(f"Tu código de respuestas es: **{respuesta_4_letras}**")
+    mbti_usuario = r1 + r2 + r3 + r4
+    st.info(f"Tu tipo MBTI resultante es: **{mbti_usuario}**")
 
-        try:
-            df_personajes = cargar_personajes()
+    try:
+        df_personajes = cargar_personajes().copy()
 
-            # Detectamos automáticamente la columna que contiene los códigos de 4 letras
-            # (Funciona si la columna se llama 'Codigo', 'Código', 'Configuracion' o si es la segunda columna)
-            col_codigo = None
-            for col in df_personajes.columns:
-                if col.lower() in [
-                    "codigo",
-                    "código",
-                    "configuracion",
-                    "configuración",
-                    "letras",
-                    "combinacion",
-                ]:
-                    col_codigo = col
-                    break
-            if col_codigo is None:
-                col_codigo = df_personajes.columns[1]
+        # Limpiamos espacios y pasamos a mayúsculas la columna MBTI del Excel
+        df_personajes["MBTI_limpio"] = (
+            df_personajes["MBTI"].astype(str).str.strip().str.upper()
+        )
 
-            # Detectamos la columna del nombre del personaje
-            col_nombre = None
-            for col in df_personajes.columns:
-                if col.lower() in ["personaje", "nombre", "character"]:
-                    col_nombre = col
-                    break
-            if col_nombre is None:
-                col_nombre = df_personajes.columns[0]
+        coincidencias = df_personajes[df_personajes["MBTI_limpio"] == mbti_usuario]
 
-            # Normalizamos a mayúsculas y sin espacios para comparar sin fallos
-            df_personajes[col_codigo] = (
-                df_personajes[col_codigo].astype(str).str.strip().str.upper()
+        if not coincidencias.empty:
+            st.success(f"¡Tienes coincidencia con {len(coincidencias)} personaje(s)!")
+            for _, fila in coincidencias.iterrows():
+                nombre = fila.get("Personaje", fila.get("Nombre", "Personaje"))
+                st.subheader(f"✨ {nombre} ({mbti_usuario})")
+
+                # Muestra el resto de columnas disponibles (descripción, frase, etc.)
+                for col in df_personajes.columns:
+                    if col not in ["MBTI", "MBTI_limpio", "Personaje", "Nombre"] and pd.notna(fila[col]):
+                        st.write(f"**{col}:** {fila[col]}")
+        else:
+            st.warning(
+                f"No se encontró un personaje exacto con el código **{mbti_usuario}** en `Data_personajes.xlsx`."
             )
 
-            # Filtramos los personajes que coincidan con las 4 letras
-            resultado = df_personajes[
-                df_personajes[col_codigo] == respuesta_4_letras
-            ]
-
-            if not resultado.empty:
-                st.success("¡Coincidencia encontrada!")
-                for _, fila in resultado.iterrows():
-                    st.subheader(f"🎉 Eres: {fila[col_nombre]}")
-                    # Si tienes columnas extra como Descripción o Imagen en Data_personajes, también las muestra:
-                    for extra_col in df_personajes.columns:
-                        if extra_col not in [col_nombre, col_codigo] and pd.notna(
-                            fila[extra_col]
-                        ):
-                            val = str(fila[extra_col]).strip()
-                            if val.startswith("http"):
-                                st.image(val, width=300)
-                            else:
-                                st.write(f"**{extra_col}:** {val}")
-            else:
-                st.warning(
-                    f"No se encontraron personajes con la combinación '{respuesta_4_letras}' en Data_personajes.xlsx."
-                )
-
-        except Exception as e:
-            st.error(
-                f"Error al leer 'Data_personajes.xlsx'. Verifica que el archivo esté en GitHub. Detalle: {e}"
-            )
+    except Exception as e:
+        st.error(f"Error al buscar el personaje en Data_personajes.xlsx: {e}")
