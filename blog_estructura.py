@@ -87,7 +87,7 @@ if opciones == "Buscador de capítulos":
     if capitulo_elegido:
         info = df_episodios[df_episodios["Título"] == capitulo_elegido].iloc[0]
 
-        col1, col2 = st.columns([2, 3])
+        col1, col2 = st.columns([4, 6])
 
         with col1:
             # Imagen de portada
