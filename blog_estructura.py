@@ -346,18 +346,8 @@ if enviar:
         if not coincidencias.empty:
             st.success(f"¡Tienes coincidencia con {len(coincidencias)} personaje(s)!")
 
-            # Detecta automáticamente la columna de imagen si existe en Data_personajes.xlsx
-            #col_imagen = next(
-                #(
-                    #c
-                    #for c in df_personajes.columns
-                    #if any(k in c.strip().lower() for k in ["foto", "imagen", "portada", "url"])
-                #),
-                #None,
-            #)
-
             for _, fila in coincidencias.iterrows():
-                col_img, col_datos = st.columns([1, 2])
+                col_img, col_datos = st.columns([1, 3])
 
                 with col_img:
                     if pd.notna(fila["Imagen"]) and str(fila["Imagen"]).strip().startswith("http"):
@@ -369,12 +359,14 @@ if enviar:
                     personaje = str(fila["Personaje"])
                     actor = str(fila["Actor"])
                     mbti = str(fila["MBTI"]).strip()
-
+                    descripcion = str(fila["Descripción"]).strip() #if pd.notna(fila["Descripción"]) else "Sin descripción disponible."
+                    
                     # Agregamos texto con f'string
                     st.subheader(f"👤 {personaje[:40]} ({mbti})")
                     st.write(f"**Personaje:** {personaje}")
                     st.write(f"**Actor:** {actor}")
                     st.write(f"**MBTI:** {mbti}")
+                    st.write(f"**Descripción:** {descripcion}")
 
                 st.divider()
             
