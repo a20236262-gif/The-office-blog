@@ -137,13 +137,15 @@ if opciones == "Buscador de capítulos":
             if (
                 "Escenas destacadas" in info
                 and pd.notna(info["Escenas destacadas"])
-                and str(info["Escenas destacadas"]).strip() != ""
+                #and str(info["Escenas destacadas"]).strip() != ""
             ):
                 escena = str(info["Escenas destacadas"]).strip()
                 if escena.startswith("http"):
-                    st.link_button("🎬 Ver Escenas Destacadas", escena)
-                else:
-                    st.write(f"**Escenas destacadas:** {escena}")
+                    st.markdown("**🎬 Escenas Destacadas:**")
+                    st.video(escena)
+                    #st.link_button("🎬 Ver Escenas Destacadas", escena)
+                #else:
+                    #st.write(f"**Escenas destacadas:** {escena}")
 
 # ==============================================================================
 # 2. TEMPORADAS
