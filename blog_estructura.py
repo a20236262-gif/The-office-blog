@@ -198,8 +198,19 @@ elif opciones == "Guía de temporadas":
     ]
     st.dataframe(
         df_temp[columnas_tabla].reset_index(drop=True),
-        use_container_width=True,
-    )
+        column_config={
+        "Fotos de portada": st.column_config.ImageColumn(
+            "Portada",
+            help="Imagen de portada del capítulo",
+        ),
+        "Ratings": st.column_config.NumberColumn(
+            "Ratings",
+            format="%.1f ⭐",
+        ),
+    },
+    use_container_width=True,
+    hide_index=True,
+)
 
 # ==============================================================================
 # 3. RATINGS
