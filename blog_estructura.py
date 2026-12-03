@@ -243,11 +243,11 @@ elif opciones == "Guía de temporadas":
     hide_index=True,
 )
 # Sección de links ------------------------
-    st.divider()
-    col_musical, col_bloopers = st.columns(2)
+        st.divider()
 
-# Momento musical de la temporada 
-    with col_musical:
+        col_musical, col_bloopers = st.columns(2)
+
+        with col_musical:
             st.markdown("### 🎵 Momento musical")
             musical_temp = df_musical[df_musical["Temporada"] == temp_seleccionada]
 
@@ -273,7 +273,6 @@ elif opciones == "Guía de temporadas":
             else:
                 st.info("No hay momentos musicales registrados para esta temporada.")
 
-        # Bloopers de la temporada (Data_bloopers.csv)
         with col_bloopers:
             st.markdown("### 🎬 Bloopers")
             bloopers_temp = df_bloopers[df_bloopers["Temporada"] == temp_seleccionada]
@@ -286,7 +285,6 @@ elif opciones == "Guía de temporadas":
                             st.video(blooper_url, width=340)
             else:
                 st.info("No hay bloopers registrados para esta temporada.")
-            
 # ==============================================================================
 # 3. RATINGS
 # ==============================================================================
