@@ -186,7 +186,8 @@ elif opciones == "Guía de temporadas":
         "Duración total de la temporada",
         f"{int(duracion_total)} min ({horas}h {minutos}m)",
     )
-
+ 
+ # Creamos una tabla -----------------------------------
     st.subheader(f"Listado de capítulos - Temporada {temp_seleccionada}")
     columnas_tabla = [
         "Capítulo",
@@ -198,17 +199,17 @@ elif opciones == "Guía de temporadas":
     ]
     st.dataframe(
         df_temp[columnas_tabla].reset_index(drop=True),
+        # medida del alto de la fila de la tabla, para agrandar las imágenes
+        row_height=90,
         column_config={
         "Fotos de portada": st.column_config.ImageColumn(
             "Portada",
             help="Imagen de portada del capítulo",
-        ),
-        "Ratings": st.column_config.NumberColumn(
-            "Ratings",
-            format="%.1f ⭐",
+            width="medium"
         ),
     },
     use_container_width=True,
+    # ocultamos los índices de las filas
     hide_index=True,
 )
 
@@ -216,7 +217,7 @@ elif opciones == "Guía de temporadas":
 # 3. RATINGS
 # ==============================================================================
 elif opciones == "Ratings":
-    st.header("⭐ Top 10 Capítulos con Mayor Rating")
+    st.header("📈 Top 10 capítulos con mayor Rating")
 
     # Ordenamos descendentemente por Ratings y extraemos los 10 mejores
     top_10 = (
