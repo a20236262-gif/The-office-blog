@@ -242,49 +242,50 @@ elif opciones == "Guía de temporadas":
     # ocultamos los índices de las filas
     hide_index=True,
 )
-#---
+# Sección de links ------------------------
     st.divider()
+    col_musical, col_bloopers = st.columns(2)
 
-        # Momento musical de la temporada (Data_musical.csv)
-    st.markdown("### 🎵 Momento musical")
-    musical_temp = df_musical[df_musical["Temporada"] == temp_seleccionada]
+# Momento musical de la temporada 
+    with col_musical:
+            st.markdown("### 🎵 Momento musical")
+            musical_temp = df_musical[df_musical["Temporada"] == temp_seleccionada]
 
-    if not musical_temp.empty:
-        for _, fila_m in musical_temp.iterrows():
-            nombre_cancion = (
-                str(fila_m["Nombre"]).strip()
-                if "Nombre" in fila_m and pd.notna(fila_m["Nombre"])
-                else "Sin nombre"
-            )
-            capitulo_m = (
-                str(fila_m["Capítulo"]).strip()
-                if "Capítulo" in fila_m and pd.notna(fila_m["Capítulo"])
-                else "Sin capítulo"
-            )
-            st.write(f"**Nombre:** {nombre_cancion}")
-            st.write(f"**Capítulo:** {capitulo_m}")
+            if not musical_temp.empty:
+                for _, fila_m in musical_temp.iterrows():
+                    nombre_cancion = (
+                        str(fila_m["Nombre"]).strip()
+                        if "Nombre" in fila_m and pd.notna(fila_m["Nombre"])
+                        else "Sin nombre"
+                    )
+                    capitulo_m = (
+                        str(fila_m["Capítulo"]).strip()
+                        if "Capítulo" in fila_m and pd.notna(fila_m["Capítulo"])
+                        else "Sin capítulo"
+                    )
+                    st.write(f"**Nombre:** {nombre_cancion}")
+                    st.write(f"**Capítulo:** {capitulo_m}")
 
-            if "Canción" in fila_m and pd.notna(fila_m["Canción"]):
-                cancion_url = str(fila_m["Canción"]).strip()
-                if cancion_url.startswith("http"):
-                        st.video(cancion_url, width=360)
-    else:
-        st.info("No hay momentos musicales registrados para esta temporada.")
-
-    st.divider()
+                    if "Canción" in fila_m and pd.notna(fila_m["Canción"]):
+                        cancion_url = str(fila_m["Canción"]).strip()
+                        if cancion_url.startswith("http"):
+                            st.video(cancion_url, width=340)
+            else:
+                st.info("No hay momentos musicales registrados para esta temporada.")
 
         # Bloopers de la temporada (Data_bloopers.csv)
-    st.markdown("### 🎬 Bloopers")
-    bloopers_temp = df_bloopers[df_bloopers["Temporada"] == temp_seleccionada]
+        with col_bloopers:
+            st.markdown("### 🎬 Bloopers")
+            bloopers_temp = df_bloopers[df_bloopers["Temporada"] == temp_seleccionada]
 
-    if not bloopers_temp.empty:
-        for _, fila_b in bloopers_temp.iterrows():
-            if "Link de los bloopers" in fila_b and pd.notna(fila_b["Link de los bloopers"]):
-                blooper_url = str(fila_b["Link de los bloopers"]).strip()
-                if blooper_url.startswith("http"):
-                    st.video(blooper_url, width=360)
-    else:
-        st.info("No hay bloopers registrados para esta temporada.")
+            if not bloopers_temp.empty:
+                for _, fila_b in bloopers_temp.iterrows():
+                    if "Link de los bloopers" in fila_b and pd.notna(fila_b["Link de los bloopers"]):
+                        blooper_url = str(fila_b["Link de los bloopers"]).strip()
+                        if blooper_url.startswith("http"):
+                            st.video(blooper_url, width=340)
+            else:
+                st.info("No hay bloopers registrados para esta temporada.")
             
 # ==============================================================================
 # 3. RATINGS
