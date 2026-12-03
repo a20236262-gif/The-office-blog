@@ -53,11 +53,16 @@ def cargar_plataformas():
 # Carga inicial verificando que los archivos existan
 try:
     df_episodios = cargar_episodios()
+    df_personajes = cargar_personajes()
+    df_bloopers = cargar_bloopers()
+    df_musical = cargar_musical()
+    df_plataformas = cargar_plataformas()
 except Exception as e:
     st.error(
-        f"Error al cargar 'Data_episodios.xlsx'. Verifica que esté subido en GitHub con ese nombre exacto. Detalle: {e}"
+        f"Error al cargar los archivos de datos. Verifica que estén subidos en GitHub con ese nombre exacto. Detalle: {e}"
     )
     st.stop()
+
 
 # ========================================
 #      CONFIGURACIÓN DE LA PÁGINA 
