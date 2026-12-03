@@ -345,14 +345,49 @@ if enviar:
 
         if not coincidencias.empty:
             st.success(f"¡Tienes coincidencia con {len(coincidencias)} personaje(s)!")
+
+            # Detecta automáticamente la columna de imagen si existe en Data_personajes.xlsx
+            #col_imagen = next(
+                #(
+                    #c
+                    #for c in df_personajes.columns
+                    #if any(k in c.strip().lower() for k in ["foto", "imagen", "portada", "url"])
+                #),
+                #None,
+            #)
+
             for _, fila in coincidencias.iterrows():
                 nombre = fila.get("Personaje", fila.get("Nombre", "Personaje"))
-                st.subheader(f"✨ {nombre} ({mbti_usuario})")
+                col_img, col_datos = st.columns([1, 2])
 
-                # Muestra el resto de columnas disponibles (descripción, frase, etc.)
-                for col in df_personajes.columns:
-                    if col not in ["MBTI", "MBTI_limpio", "Personaje", "Nombre"] and pd.notna(fila[col]):
-                        st.write(f"**{col}:** {fila[col]}")
+                with col_img:
+                    if col_imagen and pd.notna(fila[Imagen]):
+                        valor_img = str(fila[Imagen]).strip()
+                        if valor_img.startswith("http"):
+                            st.image(valor_img, use_container_width=True)
+                        else:
+                            st.info("Imagen no disponible.")
+                    else:
+                        st.info("Sin columna o enlace de imagen.")
+
+                with col_datos:
+                    st.subheader(f"✨ {nombre} ({mbti_usuario})")
+
+                    # Muestra primero Actor / Actriz si existe en el Excel
+                    for col in df_personajes.columns:
+                        if col.strip().lower() in ["actor", "actriz"] and pd.notna(fila[col]):
+                            st.write(f"**{col}:** {fila[col]}")
+
+                    # Muestra el resto de columnas (excluyendo MBTI, nombre, actor e imagen)
+                    for col in df_personajes.columns:
+                        if (
+                            col not in ["MBTI", "MBTI_limpio", "Personaje", "Nombre", col_imagen]
+                            and col.strip().lower() not in ["actor", "actriz"]
+                            and pd.notna(fila[col])
+                        ):
+                            st.write(f"**{col}:** {fila[col]}")
+
+                st.divider()
         else:
             st.warning(
                 f"No se encontró un personaje exacto con el código **{mbti_usuario}** en `Data_personajes.xlsx`."
