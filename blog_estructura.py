@@ -357,37 +357,26 @@ if enviar:
             #)
 
             for _, fila in coincidencias.iterrows():
-                nombre = fila.get("Personaje", fila.get("Nombre", "Personaje"))
-                col_img, col_datos = st.columns([1, 2])
+                col_1, col_2 = st.columns([1, 2])
 
-                with col_img:
-                    if "Imagen" in df_personajes.columns and pd.notna(fila["Imagen"]):
-                        valor_img = str(fila["Imagen"]).strip()
-                        if valor_img.startswith("http"):
-                            st.image(valor_img, use_container_width=True)
-                        else:
-                            st.info("Imagen no disponible.")
+                with col_1:
+                    if pd.notna(fila["Imagen"]) and str(fila["Imagen"]).strip().startswith("http"):
+                        st.image(str(fila["Imagen"]).strip(), use_container_width=True)
                     else:
-                        st.info("Sin enlace de imagen.")
+                        st.info("Sin imagen disponible.")
 
-                with col_datos:
-                    st.subheader(f"✨ {nombre} ({mbti_usuario})")
+                with col_2:
+                    personaje = str(fila["Personaje"])
+                    actor = str(fila["Actor"])
+                    mbti = str(fila["MBTI"]).strip()
 
-                    # Muestra primero Actor / Actriz si existe en el Excel
-                    for col in df_personajes.columns:
-                        if col.strip().lower() in ["actor", "actriz"] and pd.notna(fila[col]):
-                            st.write(f"**{col}:** {fila[col]}")
-
-                    # Muestra el resto de columnas (excluyendo MBTI, nombre, actor e Imagen)
-                    for col in df_personajes.columns:
-                        if (
-                            col not in ["MBTI", "MBTI_limpio", "Personaje", "Nombre", "Imagen"]
-                            and col.strip().lower() not in ["actor", "actriz"]
-                            and pd.notna(fila[col])
-                        ):
-                            st.write(f"**{col}:** {fila[col]}")
+                    st.subheader(f"👤 {personaje[:40]} ({mbti[:2]}-{mbti[2:]})")
+                    st.write(f"**Personaje:** {personaje}")
+                    st.write(f"**Actor:** {actor}")
+                    st.write(f"**MBTI:** {mbti}")
 
                 st.divider()
+            
         else:
             st.warning(
                 f"No se encontró un personaje exacto con el código **{mbti_usuario}** en `Data_personajes.xlsx`."
