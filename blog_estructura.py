@@ -87,20 +87,25 @@ if opciones == "Buscador de capítulos":
     if capitulo_elegido:
         info = df_episodios[df_episodios["Título"] == capitulo_elegido].iloc[0]
 
-        # Dividimos el espacio de la pantalla en dos columnas: col1 y col2
+    # Dividimos el espacio de la pantalla en dos columnas: col1 y col2
         # Establecemos los tamaños de las columnas en proporción de 1.5 y 2
         col1, col2 = st.columns([1.5, 2])
-
+    
+    # Columna 1: Imagen ---------------------------------
         with col1:
             # Imagen de portada
+            # 
             url_imagen = str(info["Fotos de portada"]).strip()
             if url_imagen.startswith("http"):
                 st.image(url_imagen, use_container_width=True)
             else:
                 st.info("Imagen de portada no disponible.")
-
+    # Columna 2: Información ---------------------------
         with col2:
-            st.subheader(f"T{info['Temporada']} E{info['Capítulo']} - {info['Título']}")
+            # Establecemos un subencabezado con Streamlit que contenga Temporada, Número de capitulo y Título
+            # Para que la información pertenezca al capitulo elegido, evocamos por columnas: ['Temporada'],['Capítulo'],['Título'] con slicing.
+            # Establecemos dicha información en un f'string.
+            st.subheader(f"T{info['Temporada']} E{info['Capítulo']}  -  {info['Título']}")
             st.write(f"**Temporada:** {info['Temporada']} | **Capítulo:** {info['Capítulo']}")
             st.write(f"**Fecha de emisión:** {info['Emision']}")
             st.write(f"**Duración:** {info['Duración_min']} minutos")
