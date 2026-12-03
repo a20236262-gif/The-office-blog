@@ -361,14 +361,14 @@ if enviar:
                 col_img, col_datos = st.columns([1, 2])
 
                 with col_img:
-                    if col_imagen and pd.notna(fila[Imagen]):
-                        valor_img = str(fila[Imagen]).strip()
+                    if "Imagen" in df_personajes.columns and pd.notna(fila["Imagen"]):
+                        valor_img = str(fila["Imagen"]).strip()
                         if valor_img.startswith("http"):
                             st.image(valor_img, use_container_width=True)
                         else:
                             st.info("Imagen no disponible.")
                     else:
-                        st.info("Sin columna o enlace de imagen.")
+                        st.info("Sin enlace de imagen.")
 
                 with col_datos:
                     st.subheader(f"✨ {nombre} ({mbti_usuario})")
@@ -378,10 +378,10 @@ if enviar:
                         if col.strip().lower() in ["actor", "actriz"] and pd.notna(fila[col]):
                             st.write(f"**{col}:** {fila[col]}")
 
-                    # Muestra el resto de columnas (excluyendo MBTI, nombre, actor e imagen)
+                    # Muestra el resto de columnas (excluyendo MBTI, nombre, actor e Imagen)
                     for col in df_personajes.columns:
                         if (
-                            col not in ["MBTI", "MBTI_limpio", "Personaje", "Nombre", col_imagen]
+                            col not in ["MBTI", "MBTI_limpio", "Personaje", "Nombre", "Imagen"]
                             and col.strip().lower() not in ["actor", "actriz"]
                             and pd.notna(fila[col])
                         ):
