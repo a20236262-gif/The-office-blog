@@ -370,6 +370,7 @@ if enviar:
                     actor = str(fila["Actor"])
                     mbti = str(fila["MBTI"]).strip()
 
+                    # Agregamos texto con f'string
                     st.subheader(f"👤 {personaje[:40]} ({mbti})")
                     st.write(f"**Personaje:** {personaje}")
                     st.write(f"**Actor:** {actor}")
