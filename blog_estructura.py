@@ -187,6 +187,8 @@ elif opciones == "Guía de temporadas":
  
  # Creamos una tabla -----------------------------------
     st.subheader(f"Listado de capítulos - Temporada {temp_seleccionada}")
+    # Contenido de la tabla
+    # Contendrá el capítulo
     columnas_tabla = [
         "Capítulo",
         "Título",
