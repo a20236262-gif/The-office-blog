@@ -347,7 +347,7 @@ if enviar:
             st.success(f"¡Tienes coincidencia con {len(coincidencias)} personaje(s)!")
 
             for _, fila in coincidencias.iterrows():
-                col_img, col_datos = st.columns([1, 3])
+                col_img, col_datos = st.columns([1, 4])
 
                 with col_img:
                     if pd.notna(fila["Imagen"]) and str(fila["Imagen"]).strip().startswith("http"):
@@ -359,7 +359,7 @@ if enviar:
                     personaje = str(fila["Personaje"])
                     actor = str(fila["Actor"])
                     mbti = str(fila["MBTI"]).strip()
-                    descripcion = str(fila["Descripción"]).strip() #if pd.notna(fila["Descripción"]) else "Sin descripción disponible."
+                    descripcion = str(fila["Descripción"]).strip() 
                     
                     # Agregamos texto con f'string
                     st.subheader(f"👤 {personaje[:40]} ({mbti})")
