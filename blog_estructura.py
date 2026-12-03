@@ -199,6 +199,8 @@ elif opciones == "Guía de temporadas":
     ]
     st.dataframe(
         df_temp[columnas_tabla].reset_index(drop=True),
+        # altura de la tabla ajustada al contenido, para evitar desplazamiento vertical interno en la tabla
+        height="content",
         # medida del alto de la fila de la tabla, para agrandar las imágenes
         row_height=90,
         column_config={
