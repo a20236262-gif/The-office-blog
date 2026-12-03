@@ -357,15 +357,15 @@ if enviar:
             #)
 
             for _, fila in coincidencias.iterrows():
-                col_1, col_2 = st.columns([1, 2])
+                col_img, col_datos = st.columns([1, 2])
 
-                with col_1:
+                with col_img:
                     if pd.notna(fila["Imagen"]) and str(fila["Imagen"]).strip().startswith("http"):
                         st.image(str(fila["Imagen"]).strip(), use_container_width=True)
                     else:
                         st.info("Sin imagen disponible.")
 
-                with col_2:
+                with col_datos:
                     personaje = str(fila["Personaje"])
                     actor = str(fila["Actor"])
                     mbti = str(fila["MBTI"]).strip()
