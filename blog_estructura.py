@@ -105,8 +105,9 @@ if opciones == "Buscador de capítulos":
             # Establecemos un subencabezado con Streamlit que contenga Temporada, Número de capitulo y Título
             # Para que la información pertenezca al capitulo elegido, evocamos por columnas: ['Temporada'],['Capítulo'],['Título'] con slicing.
             # Establecemos dicha información en un f'string.
-            st.subheader(f"T{info['Temporada']} E{info['Capítulo']} : {info['Título']}")
-            st.write(f"**Temporada:** {info['Temporada']} | **Capítulo:** {info['Capítulo']}")
+            st.subheader(f"{info['Título']}")
+            st.subheader(f"Temporada {info['Temporada']} | Episodio{info['Capítulo']}")
+            #st.write(f"**Temporada:** {info['Temporada']} | **Capítulo:** {info['Capítulo']}")
             st.write(f"**Fecha de emisión:** {info['Emision']}")
             st.write(f"**Duración:** {info['Duración_min']} minutos")
 
