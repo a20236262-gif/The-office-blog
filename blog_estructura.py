@@ -334,7 +334,7 @@ elif opciones == "Ratings":
         st.image(
             "grafico_ratings.jpg",
             caption="Gráfico de los 10 capítulos con más ratings a lo largo de la serie The Office.",
-            use_container_width=True,
+            width=200,
         )
     except FileNotFoundError:
         st.warning(
