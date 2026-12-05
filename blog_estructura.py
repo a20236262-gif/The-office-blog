@@ -333,7 +333,7 @@ elif opciones == "Ratings":
     try:
         st.image(
             "grafico_ratings.jpg",
-            caption="Gráfico de los capítulos con más rating",
+            caption="Gráfico de los ratings totales de la temporada. Disponible en IMDBchart.",
             use_container_width=True,
         )
     except FileNotFoundError:
