@@ -258,14 +258,8 @@ elif opciones == "Guía de temporadas":
                     if "Nombre" in fila_m and pd.notna(fila_m["Nombre"])
                     else "Sin nombre"
                 )
-                capitulo_m = (
-                    str(fila_m["Capítulo"]).strip()
-                    if "Capítulo" in fila_m and pd.notna(fila_m["Capítulo"])
-                    else "Sin capítulo"
-                )
                 st.write(f"**Nombre:** {nombre_cancion}")
-                st.write(f"**Capítulo:** {capitulo_m}")
-
+    
                 if "Canción" in fila_m and pd.notna(fila_m["Canción"]):
                     cancion_url = str(fila_m["Canción"]).strip()
                     if cancion_url.startswith("http"):
@@ -279,6 +273,13 @@ elif opciones == "Guía de temporadas":
 
         if not bloopers_temp.empty:
             for _, fila_b in bloopers_temp.iterrows():
+                descripcion = (
+                    str(fila_b["¿Qué podrás ver?"]).strip()
+                    if "¿Qué podrás ver?" in fila_b and pd.notna(fila_m["¿Qué podrás ver?"])
+                    else " "
+                )
+                st.write(f"**¿Qué podrás ver?:** {descripcion}")
+                
                 if "Link de los bloopers" in fila_b and pd.notna(fila_b["Link de los bloopers"]):
                     blooper_url = str(fila_b["Link de los bloopers"]).strip()
                     if blooper_url.startswith("http"):
