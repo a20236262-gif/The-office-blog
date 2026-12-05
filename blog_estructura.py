@@ -275,7 +275,7 @@ elif opciones == "Guía de temporadas":
             for _, fila_b in bloopers_temp.iterrows():
                 descripcion = (
                     str(fila_b["¿Qué podrás ver?"]).strip()
-                    if "¿Qué podrás ver?" in fila_b and pd.notna(fila_m["¿Qué podrás ver?"])
+                    if "¿Qué podrás ver?" in fila_b and pd.notna(fila_b["¿Qué podrás ver?"])
                     else " "
                 )
                 st.write(f"**¿Qué podrás ver?:** {descripcion}")
