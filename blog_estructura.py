@@ -306,7 +306,19 @@ elif opciones == "Ratings":
         .head(10)
         .reset_index(drop=True)
     )
-    top_10.index = top_10.index + 1  # Numeración del 1 al 10
+    # Numeración del 1 al 10
+    top_10.index = top_10.index + 1
+
+    # Formateamos Ratings a 1 decimal
+    # transformamos la información en valores numéricos float
+    top_10["Ratings"] = pd.to_numeric(
+        # convertimos los datos de la columna a str momentaneamente para
+        # reemplazar la coma (,) por un punto (.) como separador de decimal
+        top_10["Ratings"].astype(str).str.replace(",", ".", regex=False),
+        errors="coerce",
+    # verififcamos que cada elemento sea valido
+    # con f"{x:.1f} convertimos el texto aun decimal
+    ).map(lambda x: f"{x:.1f}" if pd.notna(x) else "")
 
  # Creamos una tabla ------------------------------------------
     st.subheader("Top 10 capítulos con más rating")
@@ -358,12 +370,14 @@ elif opciones == "¿Qué personaje de The Office soy?":
         """
     )
  
- # Preguntas del test --------------------------------------------------------
+ # Test --------------------------------------------------------
+    # Creamos diccionarios de cada pregunta
+    # estos contendran las dos opciones de respuesta (key) y su equivalente en mbti (valor)
     dict_p1 = {
         "Obtengo energía de la interacción social y el entorno externo.": "E",
         "Prefiero mantenerme en grupos pequeños y aprecio los momentos de reflexión e introspección.": "I",
     }
-
+    
     dict_p2 = {
         "A los hechos concretos, detalles y mi experiencia directa.": "S",
         "A los patrones, conceptos abstractos y posibilidades futuras.": "N",
@@ -378,8 +392,10 @@ elif opciones == "¿Qué personaje de The Office soy?":
         "Con estructura, planificación y cierre.": "J",
         "Con flexibilidad, espontaneidad y manteniendo las opciones abiertas.": "P",
     }
-
+    
+    # Desarrollamos las preguntas del test
     with st.form("form_personaje"):
+        
         p1 = st.radio(
             "1. ¿En qué espacio estás más cómodo y sientes que recargas tus energías?",
             list(dict_p1.keys()),
