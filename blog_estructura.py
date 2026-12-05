@@ -359,49 +359,56 @@ elif opciones == "¿Qué personaje de The Office soy?":
     )
  
  # Preguntas del test --------------------------------------------------------
+    dict_p1 = {
+        "Obtengo energía de la interacción social y el entorno externo.": "E",
+        "Prefiero mantenerme en grupos pequeños y aprecio los momentos de reflexión e introspección.": "I",
+    }
+
+    dict_p2 = {
+        "A los hechos concretos, detalles y mi experiencia directa.": "S",
+        "A los patrones, conceptos abstractos y posibilidades futuras.": "N",
+    }
+
+    dict_p3 = {
+        "La lógica, el análisis objetivo y la consistencia.": "T",
+        "Los valores personales, la empatía y el impacto en los demás.": "F",
+    }
+
+    dict_p4 = {
+        "Con estructura, planificación y cierre.": "J",
+        "Con flexibilidad, espontaneidad y manteniendo las opciones abiertas.": "P",
+    }
+
     with st.form("form_personaje"):
         p1 = st.radio(
-            "1. ¿En qué espacio estás más comodo y sientes que recargas tus energías?",
-            [
-                "(E): Obtengo energía de la intercacción social y el entorno externo.",
-                "(I): Prefiero mantenerme en grupos pequeños y aprecio los momentos de reflexión e introspección.",
-            ],
+            "1. ¿En qué espacio estás más cómodo y sientes que recargas tus energías?",
+            list(dict_p1.keys()),
         )
 
         p2 = st.radio(
             "2. ¿A qué recursos prestas más atención para obtener información de la realidad?",
-            [
-                "(S): A los hechos concretos, detalles y mi experiencia directa.",
-                "(N): A los patrones, conceptos abstractos y posibilidades futuras.",
-            ],
+            list(dict_p2.keys()),
         )
 
         p3 = st.radio(
             "3. ¿Qué priorizas cuando debes tomar decisiones?",
-            [
-                "(T): La lógica, el análisis objetivo y la consistencia.",
-                "(F): Los valores personales, la empatía y el impacto en los demás.",
-            ],
+            list(dict_p3.keys()),
         )
 
         p4 = st.radio(
             "4. ¿Cómo prefieres organizar tu vida?",
-            [
-                "(J): Con estructura, planificación y cierre.",
-                "(P): Con flexibilidad, espontaneidad y manteniendo las opciones abiertas.",
-            ],
+            list(dict_p4.keys()),
         )
 
         enviar = st.form_submit_button("Ver mi resultado")
 
     if enviar:
-        # Extrae la letra dentro del paréntesis inicial de cada opción: "(E): ..." -> "E"
-        r1 = p1.split(")")[0].replace("(", "").strip().upper()
-        r2 = p2.split(")")[0].replace("(", "").strip().upper()
-        r3 = p3.split(")")[0].replace("(", "").strip().upper()
-        r4 = p4.split(")")[0].replace("(", "").strip().upper()
-
-        mbti_usuario = r1 + r2 + r3 + r4
+        mbti_usuario = (
+            dict_p1[p1]
+            + dict_p2[p2]
+            + dict_p3[p3]
+            + dict_p4[p4]
+        )
         st.info(f"Tu tipo MBTI resultante es: **{mbti_usuario}**")
 
         try:
