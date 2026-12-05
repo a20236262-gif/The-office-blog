@@ -329,11 +329,11 @@ elif opciones == "Ratings":
     )
  
  # Imagen de rating por temporada -----------------------------
-    st.subheader("📊 Rating por temporada")
+    st.subheader("📊 Rating de The Office")
     try:
         st.image(
             "grafico_ratings.jpg",
-            caption="Gráfico de los ratings totales de la temporada. Disponible en IMDBchart.",
+            caption="Gráfico de los ratings a lo largo de la serie. Disponible en IMDBchart.",
             use_container_width=True,
         )
     except FileNotFoundError:
