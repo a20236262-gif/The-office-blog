@@ -152,7 +152,7 @@ if opciones == "Buscador de capítulos":
             st.subheader(f"Temporada {info['Temporada']} | Episodio{info['Episodio']}")
             # En la 3ra y 4ta fila irá la fecha de emisión y duración del episodio
             # usamos la función st.write para que tenga tamaño y formato de texto
-            st.write(f"**Fecha de emisión:** {info['Emision']}")
+            st.write(f"**Fecha de emisión:** {info['Emisión']}")
             st.write(f"**Duración:** {info['Duración_min']} minutos")
             # En la 5ta fila irá el subtítulo "Sinopsis"
             st.markdown("**Sinopsis:**")
@@ -221,7 +221,7 @@ elif opciones == "Guía de temporadas":
         "Episodio",
         "Título",
         "Duración_min",
-        "Emision",
+        "Emisión",
         "Ratings",
         "Fotos de portada",
     ]
