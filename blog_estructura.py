@@ -331,11 +331,13 @@ elif opciones == "Ratings":
  # Gráfico del top 10 en rating -----------------------------
     st.subheader("⭐ Gráfico del top 10")
     try:
-        st.image(
-            "grafico_ratings.jpg",
-            caption="Gráfico de los 10 capítulos con más ratings a lo largo de la serie The Office.",
-            width=1000,
-        )
+        col1, col2, col3 = st.columns([1, 5, 1])
+        with col2:
+            st.image(
+                "grafico_ratings.jpg",
+                caption="Gráfico de los 10 capítulos con más ratings a lo largo de la serie The Office.",
+                use_container_width=True,
+            )
     except FileNotFoundError:
         st.warning(
             "No se encontró 'grafico_ratings.jpg'. Súbelo a tu repositorio de GitHub junto a este código."
