@@ -309,16 +309,6 @@ elif opciones == "Ratings":
     # Numeración del 1 al 10
     top_10.index = top_10.index + 1
 
-    # Formateamos Ratings a 1 decimal
-    # transformamos la información en valores numéricos float
-    #top_10["Ratings"] = pd.to_numeric(
-        # convertimos los datos de la columna a str momentaneamente para
-        # reemplazar la coma (,) por un punto (.) como separador de decimal
-        #top_10["Ratings"].astype(str).str.replace(",", ".", regex=False),
-        #errors="coerce",
-    # verififcamos que cada elemento sea valido
-    # con f"{x:.1f} convertimos el texto aun decimal
-    #).map(lambda x: f"{x:.1f}" if pd.notna(x) else "")
 
  # Creamos una tabla ------------------------------------------
     st.subheader("Top 10 capítulos con más rating")
