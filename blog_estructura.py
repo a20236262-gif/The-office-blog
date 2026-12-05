@@ -315,7 +315,7 @@ elif opciones == "Ratings":
         "Título",
         "Ratings",
         "Votos",
-        "Emision",
+        "Emisión",
     ]
     st.table(top_10[columnas_top])
  
