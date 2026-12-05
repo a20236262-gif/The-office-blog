@@ -330,7 +330,13 @@ elif opciones == "Ratings":
         "Votos",
         "Emisión",
     ]
-    st.table(top_10[columnas_top])
+    #st.table(top_10[columnas_top])
+    st.dataframe(
+        top_10[columnas_top].reset_index(drop=True),
+        height="content",
+        use_container_width=True,
+        hide_index=True,
+    )
  
  # Imagen de rating por temporada -----------------------------
     st.subheader("📊 Rating por temporada")
